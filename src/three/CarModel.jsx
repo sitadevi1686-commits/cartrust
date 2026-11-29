@@ -4,13 +4,16 @@ import { Box3, Color, Group, Vector3 } from "three";
 import { CARS } from "../data/cars";
 
 // Loads a car, faces it down +z, scales it to `length` metres-ish and parks it on y=0 at the origin.
-export function CarModel({ id, paint, length = 4.6, ...props }) {
+const LAMP = /headlight|runninglight|_lights(\.\d+)?$|glass_light/i; // front lamp materials across the three models
+
+export function CarModel({ id, paint, lights = false, length = 4.6, ...props }) {
   const car = CARS[id];
   const { scene } = useGLTF(car.url);
 
-  const { root, paints } = useMemo(() => {
+  const { root, paints, lamps } = useMemo(() => {
     const s = scene.clone(true);
     const paints = [];
+    const lamps = [];
     s.traverse((o) => {
       if (!o.isMesh) return;
       o.castShadow = o.receiveShadow = true;
@@ -22,6 +25,7 @@ export function CarModel({ id, paint, length = 4.6, ...props }) {
           Object.assign(c, { metalness: 0.45, roughness: 0.32, ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.04 });
           paints.push(c);
         }
+        if (LAMP.test(m.name) && c.emissive) lamps.push({ m: c, color: c.emissive.clone(), k: c.emissiveIntensity });
         return c;
       });
       o.material = Array.isArray(o.material) ? mats : mats[0];
@@ -39,14 +43,28 @@ export function CarModel({ id, paint, length = 4.6, ...props }) {
     box.setFromObject(turn);
     const c = box.getCenter(new Vector3());
     turn.position.set(-c.x, -box.min.y, -c.z);
+    turn.updateMatrixWorld(true);
+    // Some models ship a flat ground/shadow plane; it shows up as a dark slab on our floors.
+    turn.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = new Box3().setFromObject(o).getSize(new Vector3());
+      if (m.y < 0.02 && m.x > 2 && m.z > 2) o.visible = false;
+    });
     const root = new Group();
     root.add(turn);
-    return { root, paints };
+    return { root, paints, lamps };
   }, [scene, car, length]);
 
   useLayoutEffect(() => {
     if (paint) paints.forEach((m) => m.color.copy(new Color(paint)));
   }, [paint, paints]);
+
+  useLayoutEffect(() => {
+    lamps.forEach(({ m, color, k }) => {
+      m.emissive.copy(lights ? new Color("#fff4e0") : color);
+      m.emissiveIntensity = lights ? 4 : k; // >1 so the bloom pass picks it up
+    });
+  }, [lights, lamps]);
 
   return <primitive object={root} {...props} />;
 }

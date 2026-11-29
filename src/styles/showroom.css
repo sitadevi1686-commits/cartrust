@@ -70,6 +70,21 @@
 .ring .mono { font-size: 0.9rem; color: #f2ece6; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* hotspots (drei <Html> anchored to the car) */
+.hotspot { position: relative; --hc: #f2ece6; }
+.hotspot--red { --hc: #ff5a3c; } .hotspot--amber { --hc: var(--amber); }
+.hotspot__dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--hc); background: rgb(6 6 8 / 0.55); padding: 0; cursor: pointer; position: relative; }
+.hotspot__dot::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--hc); }
+.hotspot__dot::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--hc); animation: ping 2s var(--ease) infinite; }
+.hotspot.is-open .hotspot__dot::before { animation: none; opacity: 0; }
+@keyframes ping { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
+.hotspot__tip { position: absolute; left: 30px; top: 50%; translate: 0 -50%; width: 240px; padding: 0.8rem 0.9rem; border-radius: 12px; display: grid; gap: 0.35rem; color: #f2ece6;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.1), rgb(20 20 24 / 0.7)); border: 1px solid rgb(255 255 255 / 0.16); border-left: 3px solid var(--hc);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.5); backdrop-filter: blur(20px); animation: rise 0.35s var(--ease) both; }
+.hotspot__tip b { font: 800 0.95rem/1.1 var(--f-display); text-transform: uppercase; letter-spacing: 0.04em; color: var(--hc); }
+.hotspot__tip span { font: 400 0.82rem/1.45 var(--f-body); }
+@media (prefers-reduced-motion: reduce) { .hotspot__dot::before { animation: none; } }
+
 @media (max-width: 900px) {
   .sr-title { top: 12vh; }
   .sr-card { top: auto; bottom: 6.5rem; translate: none; width: auto; left: 1rem; right: 1rem; grid-template-columns: auto 1fr; align-items: center; padding: 1rem; }

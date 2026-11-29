@@ -16,3 +16,6 @@ run("metalrough", join(src, "nissan_gtr_r35_nismo.glb"), "public/models/_gtr_mr.
 run("optimize", "public/models/_gtr_mr.glb", "public/models/gtr.glb", ...opts);
 run("optimize", join(src, "lamborghini_gallardo_lp560.glb"), "public/models/gallardo.glb", ...opts);
 run("optimize", join(src, "mclaren_senna_free.glb"), "public/models/senna.glb", ...opts);
+run("optimize", join(src, "1975_porsche_911_930_turbo.glb"), "public/models/p930.glb", ...opts);
+run("optimize", join(src, "2000_porsche_911_carrera_996.glb"), "public/models/p996.glb", ...opts);
+run("optimize", join(src, "porsche_911_gt3_r_rennsport__www.vecarz.com.glb"), "public/models/gt3r.glb", ...opts);
