@@ -29,7 +29,7 @@ npm start
 4. Deploy. Check /, /garage, /garage?check=gal-2010-del and /showroom/gal-2011-mum.
 5. Check /opengraph-image renders a paper background, headline and gallardo-side.png.
 
-The build directory is .next-build. Google fonts are fetched at build time and self-hosted by Next. No HDR or paid API is needed. Three.js and postprocessing load only through the dynamic showroom boundary.
+The build directory is the standard .next directory expected by Vercel. Google fonts are fetched at build time and self-hosted by Next. No HDR or paid API is needed. Three.js and postprocessing load only through the dynamic showroom boundary.
 
 ## Motion
 
