@@ -16,16 +16,16 @@
 
 /* Hero */
 .es-hero { position: relative; height: 100vh; overflow: hidden; background: var(--paper); }
-.es-hero__head { position: absolute; top: calc(52px + 9vh); left: 0; right: 0; text-align: center; z-index: 2; }
-.es-hero__head h1 { font-size: clamp(3rem, 7vw, 7.2rem); line-height: 1; margin-top: 0.6rem; }
-.es-hero__porsche { position: absolute; left: 0; right: 0; top: 29vh; bottom: 24vh; z-index: 1; animation: es-fade 1.4s var(--ease) 0.4s both; }
+.es-hero__head { position: absolute; top: calc(52px + 7vh); left: 0; right: 0; text-align: center; z-index: 0; }
+.es-hero__head h1 { font-size: clamp(3.2rem, 7.4vw, 7.6rem); line-height: 1; margin-top: 0.6rem; }
+.es-hero__porsche { position: absolute; left: 0; right: 0; top: 30vh; bottom: 7vh; z-index: 1; animation: es-fade 1.4s var(--ease) 0.4s both; }
 @keyframes es-fade { from { opacity: 0; } }
 /* Porsche-style figures under the car */
-.es-hero__caption { position: absolute; left: 50%; bottom: 14vh; translate: -50% 0; z-index: 3; display: grid; justify-items: center; gap: 0.9rem; }
+.es-hero__caption { position: absolute; left: clamp(1rem, 4vw, 4rem); top: 54%; translate: 0 -50%; z-index: 3; display: grid; justify-items: start; gap: 0.9rem; }
 .es-hero__caption p { margin: 0; display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; font: 500 0.85rem/1 var(--f-body); color: var(--muted); }
 .es-hero__caption img { height: 18px; width: auto; }
-.es-hero__caption dl { margin: 0; display: flex; gap: clamp(1.5rem, 4vw, 3.5rem); }
-.es-hero__caption dl div { display: grid; justify-items: center; gap: 0.25rem; }
+.es-hero__caption dl { margin: 0; display: grid; gap: 1rem; }
+.es-hero__caption dl div { display: grid; justify-items: start; gap: 0.25rem; }
 .es-hero__caption dd { margin: 0; font: 400 clamp(1.2rem, 2vw, 1.9rem)/1 var(--f-body); letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
 .es-hero__caption dt { font: 500 0.75rem/1 var(--f-body); color: var(--muted); }
 /* 360° / Side / Top pills (Porsche configurator style) */
@@ -33,40 +33,23 @@
 .es-hero__views button { border: 0; border-radius: 8px; padding: 0.55rem 0.9rem; background: transparent; font: 500 0.85rem/1 var(--f-body); color: var(--ink-2); }
 .es-hero__views button:hover { background: rgb(1 2 5 / 0.06); }
 .es-hero__views button.is-on { background: var(--ink); color: #fff; }
-.es-hero__stage { position: absolute; left: 50%; bottom: -7vh; translate: -50% 0; width: min(34vw, 48vh); aspect-ratio: 2000 / 1420; z-index: 2; }
-.es-hero__stage.is-done { animation: es-rc 12s linear 1.2s infinite; }
-/* RC lap: centre -> off right, wrap to off left -> back to centre (translate stays independent of GSAP's transform) */
-@keyframes es-rc { 0% { translate: -50% 0; } 46% { translate: calc(-50% + 80vw) 0; } 46.01% { translate: calc(-50% - 80vw) 0; } 100% { translate: -50% 0; } }
-.es-hero__tire { opacity: 0; transition: opacity 0.4s; }
-.es-hero__stage.is-done .es-hero__tire { opacity: 1; } /* tyre layers match the final still, not the era-morph video */
-.es-hero__stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.es-hero__stage video, .es-hero__car { -webkit-mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent); mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent); } /* hide the video frame edge */
-.es-hero__stage video { transition: opacity 0.4s; filter: url(#es-neutral); } /* maps the video's cream backdrop to our cool white */
-.es-hero__stage video.is-done { opacity: 0; }
-.es-hero__car { opacity: 0; transition: opacity 0.4s; }
-.es-hero__car.is-on { opacity: 1; }
-.es-hero__fig { inset: auto auto 17% 28%; width: 6%; height: auto; }
 .es-hero__intro { position: absolute; right: clamp(1.25rem, 7vw, 7rem); top: 50%; translate: 0 -50%; max-width: 30rem; z-index: 3; }
 .es-hero__intro p { font: 400 1.08rem/1.65 var(--f-serif); color: var(--ink-2); margin: 0 0 1.1rem; }
 .es-hero__intro p b { font-family: var(--f-body); font-weight: 700; color: var(--ink); }
 .es-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .es-hero__hint { position: absolute; right: 24vw; bottom: 9vh; margin: 0; font: 500 0.72rem/1 var(--f-body); color: var(--muted); z-index: 2; }
-.es-rumble { position: absolute; left: 50%; translate: -50% 0; bottom: 0; width: min(560px, 80vw); height: 20px; background: url(/img/rumble-red.svg) left center / auto 100% repeat-x; z-index: 2; filter: grayscale(1) brightness(0.2); } /* ESPN kerb asset, inked to the Porsche palette */
 @media (prefers-reduced-motion: no-preference) { .es-hero__intro { opacity: 0; } }
 @media (max-width: 767px) {
-  .es-hero__stage { width: 80vw; }
   .es-hero__porsche { top: 26vh; bottom: 30vh; }
-  .es-hero__caption { bottom: 17vh; }
-  .es-hero__caption dl { gap: 1rem; }
+  .es-hero__caption { top: auto; bottom: 14vh; left: 50%; translate: -50% 0; justify-items: center; }
+  .es-hero__caption dl { display: flex; gap: 1rem; }
   .es-hero__caption dd { font-size: 1rem; }
   .es-hero__views { top: auto; bottom: 34vh; translate: none; display: flex; }
   .es-hero__intro { top: auto; bottom: 3rem; translate: none; left: 1.25rem; right: 1.25rem; }
   .es-hero__hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .es-hero__stage.is-done, .es-hero__porsche { animation: none; }
   .es-hero { height: auto; min-height: 100vh; padding-bottom: 4rem; }
-  .es-hero__stage { position: relative; left: auto; translate: none; margin: 34vh auto 0; bottom: auto; width: min(100vw, 900px); }
   .es-hero__intro { position: relative; translate: none; top: auto; right: auto; margin: 0 auto; padding: 0 1.25rem; }
 }
 

@@ -7,11 +7,11 @@ import { MathUtils, Vector3 } from "three";
 import { CarModel, StudioEnvironment } from "./CarModel";
 
 const STILL = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const CAM = { orbit: [0, 1.6, 8.2], side: [0, 0.75, 9], top: [0, 12, 0.01] };
-const LOOK = { orbit: [0, 0.6, 0], side: [0, 0.6, 0], top: [0, 0, 0] };
-const YAW = { side: -Math.PI / 2, top: -Math.PI / 2 }; // nose to the left in both
+const CAM = { front: [0, 0.65, 5.9], orbit: [0, 1.6, 8.2], side: [0, 0.75, 9], top: [0, 12, 0.01] };
+const LOOK = { front: [0, 0.5, 0], orbit: [0, 0.6, 0], side: [0, 0.6, 0], top: [0, 0, 0] };
+const YAW = { front: 0, side: -Math.PI / 2, top: -Math.PI / 2 }; // front: nose at the camera; side/top: nose left
 
-export default function HeroPorsche({ paint = "#c8261b", view = "orbit" }) {
+export default function HeroPorsche({ paint = "#c8261b", view = "front" }) {
   return (
     <Canvas dpr={[1, 1.8]} camera={{ fov: 24, position: CAM.orbit }} gl={{ antialias: true, alpha: true }}>
       <ambientLight intensity={0.6} />
@@ -35,7 +35,7 @@ function Turntable({ view, children }) {
     const target = YAW[view] + Math.PI * 2 * Math.round((r.y - YAW[view]) / (Math.PI * 2));
     r.y = STILL ? target : MathUtils.damp(r.y, target, 3, dt);
   });
-  return <group ref={g} rotation-y={-0.7}>{children}</group>;
+  return <group ref={g}>{children}</group>;
 }
 
 function Rig({ view }) {
@@ -43,7 +43,7 @@ function Rig({ view }) {
   const look = useRef(new Vector3(...LOOK.orbit));
   useFrame(({ camera, pointer }, dt) => {
     const [x, y, z] = CAM[view];
-    const sway = view === "orbit" ? 1 : 0; // pointer parallax only on the turntable
+    const sway = view === "orbit" ? 1 : view === "front" ? 0.35 : 0; // pointer parallax on the turntable, a touch on front
     goal.current.set(x + pointer.x * 1.4 * sway, y + pointer.y * 0.5 * sway, z);
     const k = STILL ? 1 : 1 - Math.exp(-2.6 * dt);
     camera.position.lerp(goal.current, k);

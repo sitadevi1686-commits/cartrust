@@ -103,8 +103,15 @@
 }
 
 /* ── Lede + asphalt strip ────────────────── */
-.lede { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 40vw); position: relative; }
-.lede__text { padding: 18vh clamp(1.25rem, 6vw, 6rem) 20vh; display: grid; gap: 14vh; justify-items: end; }
+.lede { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(320px, 32rem) minmax(240px, 30vw); position: relative; }
+.lede__f1 { position: relative; z-index: 0; }
+.lede__f1-stage { position: sticky; top: 52px; height: calc(100vh - 52px); display: grid; place-items: center; align-content: center; translate: 0 calc((0.5 - var(--drift, 0.5)) * 8vh); }
+.lede__f1 video { width: 175%; max-width: none; margin-left: -18%; aspect-ratio: 2000 / 1420;
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 70%, transparent); mask-image: radial-gradient(ellipse closest-side, #000 70%, transparent);
+  filter: contrast(1.05) brightness(1.05); } /* pushes the clip's cream backdrop to our off-white; GPU-cheap for a loop */
+.lede__f1 p { display: grid; gap: 0.6rem; max-width: 22rem; margin: -4vh 0 0 clamp(1rem, 3vw, 3rem); font: 400 0.92rem/1.5 var(--f-serif); color: var(--muted); justify-self: start; }
+.lede__f1 p img { height: 22px; width: auto; }
+.lede__text { padding: 18vh clamp(1.25rem, 3vw, 3rem) 20vh; display: grid; gap: 14vh; justify-items: start; position: relative; z-index: 1; }
 .lede__text article { max-width: 31rem; width: 100%; }
 .eyebrow-title { font: 800 1.35rem/1 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 1rem; }
 .eyebrow-title::before { content: ""; display: block; width: 3rem; height: 6px; background: var(--curb); background-size: 44px 6px; margin-bottom: 0.9rem; }
@@ -142,6 +149,7 @@
 @media (max-width: 860px) {
   .lede { grid-template-columns: 1fr; }
   .lede__text { justify-items: start; padding-block: 12vh; }
+  .lede__f1 { display: none; }
   .lede__strip { display: none; }
 }
 

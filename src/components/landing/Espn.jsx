@@ -39,12 +39,11 @@ export function Loader() {
 }
 
 /* ── Hero: era-morph video → lead car, tyres, FIG 1 ──────────────────── */
-const VIEWS = [["orbit", "360°"], ["side", "Side"], ["top", "Top"]];
+const VIEWS = [["front", "Front"], ["orbit", "360°"], ["side", "Side"], ["top", "Top"]];
 
 export function Hero() {
   const ref = useRef(null);
-  const [ended, setEnded] = useState(false);
-  const [view, setView] = useState("orbit");
+  const [view, setView] = useState("front");
   const [auto, setAuto] = useState(true); // cycles views until the visitor picks one
   useEffect(() => {
     if (!auto || reduced()) return;
@@ -58,9 +57,6 @@ export function Hero() {
         .to(".es-hero__head", { yPercent: -60, opacity: 0, ease: "none" }, 0)
         .to(".es-hero__porsche", { xPercent: -24, scale: 0.84, ease: "none" }, 0)
         .to(".es-hero__caption, .es-hero__views", { opacity: 0, ease: "none" }, 0)
-        .to(".es-hero__stage", { xPercent: -42, yPercent: 4, scale: 0.86, ease: "none" }, 0)
-        .to(".es-hero__tire--front", { xPercent: -30, yPercent: 18, rotate: -18, ease: "none" }, 0)
-        .to(".es-hero__tire--back", { xPercent: 26, yPercent: -10, rotate: 14, ease: "none" }, 0)
         .fromTo(".es-hero__intro", { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "none" }, 0.35)
         .to(".es-hero__hint", { opacity: 0, ease: "none" }, 0);
     }, ref);
@@ -68,12 +64,6 @@ export function Hero() {
   }, []);
   return (
     <section className="es-hero espn-pin" ref={ref} aria-label="Introduction">
-      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
-        <filter id="es-neutral" colorInterpolationFilters="sRGB">
-          {/* per-channel gain: video backdrop rgb(240,236,228) -> rgb(250,251,255) */}
-          <feColorMatrix type="matrix" values="1.042 0 0 0 0  0 1.064 0 0 0  0 0 1.118 0 0  0 0 0 1 0" />
-        </filter>
-      </svg>
       <div className="es-hero__head">
         <span className="es-tag">Used-car reality check</span>
         <h1 className="es-serif">How to read<br />a used car</h1>
@@ -93,16 +83,6 @@ export function Hero() {
           <div><dd className={`es-verdict es-verdict--${P996_R.verdict}`}>{VERDICT[P996_R.verdict].label}</dd><dt>Verdict</dt></div>
         </dl>
       </div>
-      {/* The F1 car plays its era-morph once, then laps the kerb like an RC car. */}
-      <div className={`es-hero__stage ${ended ? "is-done" : ""}`} aria-hidden="true">
-        <video className={ended ? "is-done" : ""} src={E("lead.mp4")} poster={E("lead-car.png")} muted playsInline autoPlay onEnded={() => setEnded(true)}
-          // Pinning re-parents the section and browsers pause a <video> moved in the DOM; resume it.
-          onPause={(e) => { if (!e.currentTarget.ended) e.currentTarget.play().catch(() => {}); }} />
-        <img className={`es-hero__car ${ended ? "is-on" : ""}`} src={E("lead-car.png")} alt="" />
-        <img className="es-hero__tire es-hero__tire--back" src={E("tire-back.png")} alt="" />
-        <img className="es-hero__tire es-hero__tire--front" src={E("tire-front.png")} alt="" />
-        <img className="es-hero__fig" src={E("fig-intro.svg")} alt="" />
-      </div>
       <div className="es-hero__intro">
         <p>
           A used car arrives with an asking price, a few photos and a story told by the seller. Everything that
@@ -116,7 +96,6 @@ export function Hero() {
         </div>
       </div>
       <p className="es-hero__hint" aria-hidden="true">Scroll to continue</p>
-      <div className="es-rumble" aria-hidden="true" />
     </section>
   );
 }

@@ -58,11 +58,31 @@ const STRIP_CARS = [
   { id: "gtr", lane: 78, speed: 0.8, label: "2016 GT-R · 26,800 km/yr", tag: "amber" },
 ];
 
+// ESPN's era-morph clip (75 years of F1 cars), big and sticky beside "The problem" text.
+function F1Morph({ p }) {
+  const video = useRef(null);
+  useEffect(() => { // only decode while it is on screen
+    const v = video.current;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="lede__f1" aria-hidden="true">
+      <div className="lede__f1-stage" style={{ "--drift": p }}>
+        <video ref={video} src="/espn/lead.mp4" poster="/espn/lead-car.png" muted playsInline loop />
+        <p><img src="/espn/fig-intro.svg" alt="" />Seventy-five years of race cars in seven seconds. Every used car has lived a history like this; the listing shows you one frame.</p>
+      </div>
+    </div>
+  );
+}
+
 function Lede() {
   const ref = useRef(null);
   const p = useScrollProgress(ref);
   return (
     <section className="lede" id="problem" ref={ref}>
+      <F1Morph p={p} />
       <div className="lede__text">
         <article>
           <h2 className="eyebrow-title" data-reveal>The problem</h2>
