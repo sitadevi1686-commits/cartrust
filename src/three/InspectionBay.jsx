@@ -3,13 +3,13 @@
 // painted car (what was verified) as a scanner beam sweeps nose to tail. Driven by scroll via `progress`.
 import { Suspense, useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Html } from "@react-three/drei";
+import { ContactShadows } from "@react-three/drei";
 import { MathUtils, MeshBasicMaterial, Plane, Vector3 } from "three";
 import { CarModel, StudioEnvironment } from "./CarModel";
 
 const HALF = 2.5; // a little over half the 4.6 m normalised length
 
-export default function InspectionBay({ progress, callouts, step, paint }) {
+export default function InspectionBay({ progress, paint }) {
   return (
     <Canvas dpr={[1, 1.8]} camera={{ fov: 28, position: [6, 2, 8] }} gl={{ antialias: true, alpha: true }}
       onCreated={({ gl }) => { gl.localClippingEnabled = true; }}>
@@ -18,16 +18,7 @@ export default function InspectionBay({ progress, callouts, step, paint }) {
       <Suspense fallback={null}>
         <StudioEnvironment />
         <Scanned progress={progress} paint={paint} />
-        <ContactShadows position={[0, 0.002, 0]} opacity={0.4} scale={11} blur={2.6} far={2} color="#5c4a3a" />
-        {callouts.map((c, i) => (
-          <Html key={c.id} position={c.pos} zIndexRange={[5, 0]}>
-            <div className={`es-callout es-callout--${c.level} ${c.side === "left" ? "es-callout--left" : ""} ${i < step ? "is-on" : ""}`}>
-              <i aria-hidden="true" />
-              <b>{c.title}</b>
-              <span>{c.text}</span>
-            </div>
-          </Html>
-        ))}
+        <ContactShadows position={[0, 0.002, 0]} opacity={0.4} scale={11} blur={2.6} far={2} color="#1a1b20" />
       </Suspense>
       <Orbit progress={progress} />
     </Canvas>
@@ -41,7 +32,7 @@ function Scanned({ progress, paint }) {
   // Solid keeps z >= s (already scanned, nose first); wireframe keeps z <= s.
   const keepSolid = useMemo(() => new Plane(new Vector3(0, 0, 1), -HALF), []);
   const keepWire = useMemo(() => new Plane(new Vector3(0, 0, -1), HALF), []);
-  const wireMat = useMemo(() => new MeshBasicMaterial({ color: "#85776a", wireframe: true, transparent: true, opacity: 0.3, clippingPlanes: [keepWire] }), [keepWire]);
+  const wireMat = useMemo(() => new MeshBasicMaterial({ color: "#6b6d78", wireframe: true, transparent: true, opacity: 0.3, clippingPlanes: [keepWire] }), [keepWire]);
 
   useLayoutEffect(() => {
     solid.current.traverse((o) => {

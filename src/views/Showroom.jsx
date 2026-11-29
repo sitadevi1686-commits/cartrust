@@ -51,8 +51,8 @@ export default function Showroom() {
   return (
     <div className="sr">
       <Canvas frameloop={hidden?"never":"always"} shadows dpr={[1, 1.8]} camera={{ fov: 32, position: [14, 4, 14] }} gl={{ antialias: true }}>
-        <color attach="background" args={["#060608"]} />
-        <fog attach="fog" args={["#060608", 14, 34]} />
+        <color attach="background" args={["#010205"]} />
+        <fog attach="fog" args={["#010205", 14, 34]} />
         <hemisphereLight args={["#ffffff", "#1a1a22", 0.35]} />
         <spotLight position={[0, 10, 2]} angle={0.5} penumbra={1} intensity={120} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0001} />
         <Suspense fallback={null}>

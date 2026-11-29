@@ -1,4 +1,4 @@
-.gx { --bg: #eeeff2; --card: #fff; --line: #d8d8db; --text-2: #535457; --black: #010205; min-height: 100vh; background: var(--bg); color: var(--black); font-family: var(--f-body); }
+.gx { --bg: var(--paper-2); --card: #fff; --line: #d8d8db; --text-2: var(--muted); --black: var(--ink); min-height: 100vh; background: var(--bg); color: var(--black); font-family: var(--f-body); }
 
 /* Buttons */
 .gbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.8rem 1.6rem; border: 0; border-radius: 4px; font: 500 0.95rem/1.2 var(--f-body); text-decoration: none; transition: background 0.2s, transform 0.2s var(--ease); }
@@ -91,7 +91,7 @@
 .drawer { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: flex-end; }
 .drawer__scrim { position: absolute; inset: 0; border: 0; background: rgb(1 2 5 / 0.45); backdrop-filter: blur(3px); animation: fade 0.3s; cursor: default; }
 .drawer__panel { position: relative; width: min(560px, 100%); height: 100%; overflow-y: auto; background: var(--paper); padding: 0 clamp(1.25rem, 3vw, 2.25rem) 2.5rem; animation: slide 0.45s var(--ease); --vc: #1f9d55; }
-.drawer__panel--amber { --vc: var(--amber); } .drawer__panel--red { --vc: var(--signal); }
+.drawer__panel--amber { --vc: var(--amber); } .drawer__panel--red { --vc: var(--red); }
 @keyframes slide { from { transform: translateX(100%); } }
 @keyframes fade { from { opacity: 0; } }
 .drawer__flagbar { position: sticky; top: 0; height: 10px; margin: 0 calc(-1 * clamp(1.25rem, 3vw, 2.25rem)); background: var(--vc); z-index: 1; }
@@ -115,7 +115,7 @@
 .dflags { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
 .dflags li { display: grid; gap: 0.3rem; padding: 0.9rem 1rem; background: #fff; border-left: 5px solid; border-radius: 0 6px 6px 0; font: 400 0.98rem/1.5 var(--f-serif); color: var(--ink-2); }
 .dflags b { font: 700 1rem/1.2 var(--f-body); color: var(--ink); }
-.dflags .is-red { border-color: var(--signal); } .dflags .is-amber { border-color: var(--amber); } .dflags .is-green { border-color: #1f9d55; display: block; }
+.dflags .is-red { border-color: var(--red); } .dflags .is-amber { border-color: var(--amber); } .dflags .is-green { border-color: #1f9d55; display: block; }
 .mbars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; height: 170px; align-items: end; }
 .mbars li { display: grid; grid-template-rows: 1fr auto auto; height: 100%; text-align: center; gap: 0.3rem; }
 .mbars__bar { align-self: end; background: linear-gradient(var(--signal), var(--signal-deep)); border-radius: 4px 4px 0 0; animation: grow 0.8s var(--ease) both; transform-origin: bottom; }

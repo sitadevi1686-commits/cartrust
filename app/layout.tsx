@@ -4,7 +4,6 @@ import {
   Barlow_Condensed,
   Source_Serif_4,
   JetBrains_Mono,
-  Instrument_Serif,
 } from "next/font/google";
 import { SmoothScroll } from "../src/components/ui/SmoothScroll";
 import "../src/styles/base.css";
@@ -25,7 +24,6 @@ const display = Barlow_Condensed({
 });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
-const headline = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-headline" }); // ESPN-style tall serif display
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   metadataBase: new URL(
@@ -52,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} ${serif.variable} ${mono.variable} ${headline.variable}`}
+      className={`${body.variable} ${display.variable} ${serif.variable} ${mono.variable}`}
     >
       <body>
         <SmoothScroll>{children}</SmoothScroll>

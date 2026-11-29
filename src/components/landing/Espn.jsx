@@ -10,6 +10,9 @@ import { ALL_LISTINGS, LISTINGS } from "../../data/listings";
 import dynamic from "next/dynamic";
 
 const Bay = dynamic(() => import("../../three/InspectionBay"), { ssr: false }); // three.js loads only near this section
+const HeroCar = dynamic(() => import("../../three/HeroPorsche"), { ssr: false });
+const P996 = ALL_LISTINGS.find((l) => l.id === "p996-2000-blr");
+const P996_R = assess(P996, CARS.p996);
 
 const E = (f) => `/espn/${f}`;
 const RUN = LISTINGS.map((l) => ({ ...l, car_: CARS[l.car], r: assess(l, CARS[l.car]) }));
@@ -36,14 +39,25 @@ export function Loader() {
 }
 
 /* ── Hero: era-morph video → lead car, tyres, FIG 1 ──────────────────── */
+const VIEWS = [["orbit", "360°"], ["side", "Side"], ["top", "Top"]];
+
 export function Hero() {
   const ref = useRef(null);
   const [ended, setEnded] = useState(false);
+  const [view, setView] = useState("orbit");
+  const [auto, setAuto] = useState(true); // cycles views until the visitor picks one
+  useEffect(() => {
+    if (!auto || reduced()) return;
+    const t = setInterval(() => setView((v) => VIEWS[(VIEWS.findIndex(([k]) => k === v) + 1) % VIEWS.length][0]), 6000);
+    return () => clearInterval(t);
+  }, [auto]);
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top top", end: "+=110%", scrub: 0.6, pin: true } })
         .to(".es-hero__head", { yPercent: -60, opacity: 0, ease: "none" }, 0)
+        .to(".es-hero__porsche", { xPercent: -24, scale: 0.84, ease: "none" }, 0)
+        .to(".es-hero__caption, .es-hero__views", { opacity: 0, ease: "none" }, 0)
         .to(".es-hero__stage", { xPercent: -42, yPercent: 4, scale: 0.86, ease: "none" }, 0)
         .to(".es-hero__tire--front", { xPercent: -30, yPercent: 18, rotate: -18, ease: "none" }, 0)
         .to(".es-hero__tire--back", { xPercent: 26, yPercent: -10, rotate: 14, ease: "none" }, 0)
@@ -54,10 +68,32 @@ export function Hero() {
   }, []);
   return (
     <section className="es-hero espn-pin" ref={ref} aria-label="Introduction">
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <filter id="es-neutral" colorInterpolationFilters="sRGB">
+          {/* per-channel gain: video backdrop rgb(240,236,228) -> rgb(250,251,255) */}
+          <feColorMatrix type="matrix" values="1.042 0 0 0 0  0 1.064 0 0 0  0 0 1.118 0 0  0 0 0 1 0" />
+        </filter>
+      </svg>
       <div className="es-hero__head">
         <span className="es-tag">Used-car reality check</span>
         <h1 className="es-serif">How to read<br />a used car</h1>
       </div>
+      <div className="es-hero__porsche" aria-hidden="true"><HeroCar view={view} paint={P996.paint} /></div>
+      <div className="es-hero__views" role="group" aria-label="Car view">
+        {VIEWS.map(([k, label]) => (
+          <button key={k} className={view === k ? "is-on" : ""} aria-pressed={view === k} onClick={() => { setAuto(false); setView(k); }}>{label}</button>
+        ))}
+      </div>
+      <div className="es-hero__caption">
+        <p><img src={E("fig-2.svg")} alt="Fig 2" />{P996.year} {CARS.p996.make} {CARS.p996.model} · {P996.city}</p>
+        <dl>
+          <div><dd>{fmtINR(P996.selling_price)}</dd><dt>Asking</dt></div>
+          <div><dd>{fmtINR(P996_R.fairLow)} – {fmtINR(P996_R.fairHigh)}</dd><dt>Fair range</dt></div>
+          <div><dd>{fmtKm(P996_R.kmPerYear)}</dd><dt>Per year</dt></div>
+          <div><dd className={`es-verdict es-verdict--${P996_R.verdict}`}>{VERDICT[P996_R.verdict].label}</dd><dt>Verdict</dt></div>
+        </dl>
+      </div>
+      {/* The F1 car plays its era-morph once, then laps the kerb like an RC car. */}
       <div className={`es-hero__stage ${ended ? "is-done" : ""}`} aria-hidden="true">
         <video className={ended ? "is-done" : ""} src={E("lead.mp4")} poster={E("lead-car.png")} muted playsInline autoPlay onEnded={() => setEnded(true)}
           // Pinning re-parents the section and browsers pause a <video> moved in the DOM; resume it.
@@ -91,7 +127,7 @@ const NINE = [...RUN].sort((a, b) => a.year - b.year);
 function GapChart({ x }) {
   const lo = Math.min(x.selling_price, x.r.fairLow) * 0.85, hi = Math.max(x.selling_price, x.r.fairHigh) * 1.1;
   const px = (v) => 20 + ((v - lo) / (hi - lo)) * 270;
-  const c = { green: "#1f9d55", amber: "#c98a00", red: "#df4125" }[x.r.verdict];
+  const c = { green: "#1f9d55", amber: "#c98a00", red: "#d5001c" }[x.r.verdict];
   return (
     <svg viewBox="0 0 310 100" className="es-chart" role="img" aria-label={`Asking ${fmtINR(x.selling_price)} against a fair range of ${fmtINR(x.r.fairLow)} to ${fmtINR(x.r.fairHigh)}`}>
       <text x="0" y="14" className="es-chart__title">ASKING VS FAIR PRICE</text>
@@ -286,41 +322,27 @@ export function Finish() {
 const P930 = ALL_LISTINGS.find((l) => l.id === "p930-1977-mum");
 const P930_R = assess(P930, CARS.p930);
 
-function inspectionCallouts() {
-  const r = P930_R, flag = (code) => r.flags.find((f) => f.code === code);
-  const many = flag("MANY_OWNERS");
-  return [
-    { id: "odo", pos: [0.4, 1.05, 0.35], level: flag("ODOMETER_SUSPECT") ? "red" : "green", title: "Odometer",
-      text: `${fmtKm(P930.km_driven)} in ${Math.round(r.age)} years: ${fmtKm(r.kmPerYear)} a year, believable for a weekend classic.` },
-    { id: "price", side: "left", pos: [-0.9, 0.9, 1.3], level: flag("PRICE_TOO_LOW") ? "red" : flag("PRICE_HIGH") ? "amber" : "green", title: "Price",
-      text: `Asking ${fmtINR(P930.selling_price)} against a fair ${fmtINR(r.fairLow)} – ${fmtINR(r.fairHigh)} (${r.gap > 0 ? "+" : ""}${Math.round(r.gap * 100)}%).` },
-    { id: "owners", side: "left", pos: [-0.3, 1.2, -0.4], level: many ? "amber" : "green", title: "Owners",
-      text: many ? `${P930.owner}. ${many.reason}` : P930.owner },
-    { id: "engine", pos: [0.3, 0.85, -2.05], level: "green", title: "Running cost",
-      text: `Air-cooled flat-six at the back: about ${fmtINR(r.maintenance[0])} next year, ${fmtINR(r.maintenance.reduce((a, b) => a + b, 0))} over five.` },
-  ];
-}
+const STEPS = ["Odometer", "Price", "Owners", "Running cost"]; // the checks the scan ticks off
 
 export function Inspection() {
   const ref = useRef(null);
   const progress = useRef(0);
   const [step, setStep] = useState(0);
   const [near, setNear] = useState(false);
-  const callouts = inspectionCallouts();
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
     io.observe(ref.current);
     const mm = gsap.matchMedia();
     mm.add({ motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (ctx) => {
-      if (ctx.conditions.reduce) { progress.current = 1; setStep(callouts.length + 1); return; }
+      if (ctx.conditions.reduce) { progress.current = 1; setStep(STEPS.length + 1); return; }
       gsap.to({}, { scrollTrigger: { trigger: ref.current, start: "top top", end: "+=260%", pin: true, scrub: true,
-        onUpdate: (st) => { progress.current = st.progress; setStep(Math.floor(st.progress * (callouts.length + 1) + 0.15)); } } });
+        onUpdate: (st) => { progress.current = st.progress; setStep(Math.floor(st.progress * (STEPS.length + 1) + 0.15)); } } });
     }, ref);
     return () => { io.disconnect(); mm.revert(); };
-  }, [callouts.length]);
+  }, []);
 
-  const done = step > callouts.length;
+  const done = step > STEPS.length;
   return (
     <section className="es-bay espn-pin" ref={ref} aria-labelledby="bay-title">
       <div className="es-bay__copy">
@@ -328,7 +350,7 @@ export function Inspection() {
         <h2 id="bay-title" className="es-serif">1975 Porsche<br />911 Turbo</h2>
         <p>The blueprint is what the listing claims. The paint is what Reality Check has verified. Scroll to run the scan.</p>
         <ol className="es-bay__steps">
-          {callouts.map((c, i) => <li key={c.id} className={i < step ? "is-on" : ""}><b>{String(i + 1).padStart(2, "0")}</b>{c.title}</li>)}
+          {STEPS.map((t, i) => <li key={t} className={i < step ? "is-on" : ""}><b>{String(i + 1).padStart(2, "0")}</b>{t}</li>)}
         </ol>
         <div className={`es-bay__verdict es-bay__verdict--${P930_R.verdict} ${done ? "is-on" : ""}`} aria-live="polite">
           <strong>{VERDICT[P930_R.verdict].label}</strong>
@@ -337,7 +359,7 @@ export function Inspection() {
         </div>
       </div>
       <div className="es-bay__stage" aria-hidden="true">
-        {near && <Bay progress={progress} callouts={callouts} step={step} paint={P930.paint} />}
+        {near && <Bay progress={progress} paint={P930.paint} />}
       </div>
       <p className="es-bay__credit">Model: {CARS.p930.credit.title} by {CARS.p930.credit.author} ({CARS.p930.credit.license})</p>
     </section>

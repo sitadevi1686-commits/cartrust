@@ -23,7 +23,7 @@ export const PORSCHE_LISTINGS = [
   { id: "pcay-gts-2018-che", car: "porsche", model: "Cayenne GTS", image: "/porsche/cayenne-gts.avif", year: 2018, selling_price: 7.2e6, fair_price: 7.4e6, km_driven: 62000, fuel: "Petrol", seller_type: "Dealer", transmission: "Automatic", owner: "Second Owner", city: "Chennai" },
   // 3D Porsche listings (showroom-ready). "gt3r-2024-che" is a planted fake.
   { id: "p930-1977-mum", car: "p930", year: 1977, selling_price: 1.72e7, fair_price: 1.65e7, km_driven: 86000, fuel: "Petrol", seller_type: "Individual", transmission: "Manual", owner: "Fourth & Above Owner", city: "Mumbai", paint: "#c8261b" },
-  { id: "p996-2000-blr", car: "p996", year: 2000, selling_price: 3.8e6, fair_price: 3.6e6, km_driven: 142000, fuel: "Petrol", seller_type: "Dealer", transmission: "Manual", owner: "Second Owner", city: "Bengaluru", paint: "#6c7075" },
+  { id: "p996-2000-blr", car: "p996", year: 2000, selling_price: 3.8e6, fair_price: 3.6e6, km_driven: 142000, fuel: "Petrol", seller_type: "Dealer", transmission: "Manual", owner: "Second Owner", city: "Bengaluru", paint: "#c8261b" },
   { id: "gt3r-2024-che", car: "gt3r", year: 2024, selling_price: 5.2e7, fair_price: 7.9e7, km_driven: 2100, fuel: "Petrol", seller_type: "Individual", transmission: "Automatic", owner: "First Owner", city: "Chennai" },
 ];
 

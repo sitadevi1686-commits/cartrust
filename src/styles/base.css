@@ -1,15 +1,17 @@
 :root {
-  --paper: #f2ece6;
-  --paper-2: #e8dfd5;
-  --ink: #141414;
-  --ink-2: #3b3936;
-  --muted: #77716b;
-  --signal: #df4125;
-  --signal-deep: #b8301a;
-  --asphalt: #121213;
+  --paper: #fafbff;
+  --paper-2: #f1f1f4;
+  --ink: #010205;
+  --ink-2: #4a4b52;
+  --muted: #6b6d78;
+  --signal: #1a44ea; /* brand accent: Porsche electric blue */
+  --signal-deep: #1233b8;
+  --asphalt: #0b0c10;
+  --glass: rgb(175 175 182 / 0.15);
+  --glass-dark: rgb(100 101 114 / 0.24);
   --green: #1f9d55;
   --amber: #f0b428;
-  --red: #df4125;
+  --red: #d5001c; /* red flags only */
   --steel: #eeeff2;
 
   --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -18,8 +20,8 @@
   --f-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --curb: repeating-linear-gradient(90deg, var(--signal) 0 22px, #fff 22px 44px);
-  --curb-v: repeating-linear-gradient(180deg, var(--signal) 0 22px, #fff 22px 44px);
+  --curb: repeating-linear-gradient(90deg, var(--ink) 0 22px, #fff 22px 44px);
+  --curb-v: repeating-linear-gradient(180deg, var(--ink) 0 22px, #fff 22px 44px);
   --checker: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%) 0 0 / 28px 28px;
 }
 

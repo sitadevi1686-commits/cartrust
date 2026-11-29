@@ -46,12 +46,12 @@ html {
   transform-origin: right;
   background: repeating-linear-gradient(
     125deg,
-    #df4125 0 90px,
-    #f2ece6 90px 120px
+    var(--signal) 0 90px,
+    #fafbff 90px 120px
   );
 }
 .route-wipe--black {
-  background: #060608;
+  background: #010205;
 }
 button,
 .gbtn {
