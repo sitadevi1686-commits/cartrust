@@ -6,7 +6,7 @@ import { Loader, Hero, NineListings, UnderTheBonnet, WhatWeCheck, Inspection, Fi
 import { Link, useLocation } from "../lib/navigation";
 import { Wordmark } from "../components/Wordmark";
 import { useReveal, useScrollProgress } from "../lib/hooks";
-import { assess, demoFairPrice, fmtINR, fmtKm, VERDICT } from "../lib/assess";
+import { assess, DEFAULT_THRESHOLDS, fmtINR, fmtKm, VERDICT } from "../lib/assess";
 import { CARS, SERIES } from "../data/cars";
 import { ALL_LISTINGS } from "../data/listings";
 import "../styles/landing.css";
@@ -171,20 +171,42 @@ function FlagSystem() {
 const OWNERS = ["First Owner", "Second Owner", "Third Owner", "Fourth & Above Owner"];
 const NOW = new Date().getFullYear();
 
-// The demo depreciation curve only suits modern cars, so the classics stay out of the pit wall.
-const PIT_CARS = ["gallardo", "gtr", "senna"];
+// Pit wall: the trained price model (via /api/check) + the same rule layer as the admin panel.
+function useMarketModels() {
+  const [models, setModels] = useState(null);
+  useEffect(() => {
+    fetch("/api/check").then((r) => r.json()).then((d) => setModels(d.models)).catch(() => setModels([]));
+  }, []);
+  return models;
+}
 
 function PitWall() {
-  const [carId, setCarId] = useState("gallardo");
-  const [year, setYear] = useState(2012);
-  const [km, setKm] = useState(30000);
-  const [owner, setOwner] = useState(OWNERS[1]);
-  const car = CARS[carId];
-  const fair = useMemo(() => demoFairPrice(car, year, km), [car, year, km]);
+  const models = useMarketModels();
+  const [pick, setPick] = useState(0);
+  const [year, setYear] = useState(2015);
+  const [km, setKm] = useState(60000);
+  const [owner, setOwner] = useState(OWNERS[0]);
   const [askPct, setAskPct] = useState(0); // asking price as % above/below fair
-  const listing = { year, km_driven: km, owner, fair_price: fair, selling_price: fair * (1 + askPct / 100) };
-  const r = assess(listing, car);
-  const min = r.fairLow * 0.6, max = r.fairHigh * 1.4;
+  const [ctx, setCtx] = useState(null);
+  const [error, setError] = useState("");
+  const car = models?.[pick];
+
+  useEffect(() => {
+    if (!car) return;
+    const ac = new AbortController();
+    const t = setTimeout(() => {
+      fetch("/api/check", { method: "POST", signal: ac.signal, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: car.name, fuel: car.fuel, transmission: car.transmission, year, km_driven: km, owner, asOf: NOW }) })
+        .then((r) => r.json()).then((d) => { setCtx(d.inMarket ? d : null); setError(d.inMarket ? "" : d.error ?? "No market data for this car"); })
+        .catch((e) => e.name !== "AbortError" && setError("Price model unavailable"));
+    }, 200);
+    return () => { clearTimeout(t); ac.abort(); };
+  }, [car, year, km, owner]);
+
+  const fair = ctx?.prediction.p50;
+  const listing = fair && { year, km_driven: km, owner, fair_price: fair, fair_low: ctx.prediction.p10, fair_high: ctx.prediction.p90, selling_price: fair * (1 + askPct / 100) };
+  const r = listing && assess(listing, { typicalKmYear: ctx.typicalKmYear, maintenanceBase: ctx.maintenanceBase, newPrice: 0 }, NOW, { ...DEFAULT_THRESHOLDS, ...ctx.thresholds });
+  const min = r ? Math.min(r.fairLow, listing.selling_price) * 0.85 : 0, max = r ? Math.max(r.fairHigh, listing.selling_price) * 1.1 : 1;
   const pos = (v) => `${Math.min(100, Math.max(0, ((v - min) / (max - min)) * 100))}%`;
 
   return (
@@ -192,24 +214,25 @@ function PitWall() {
       <div className="pit__head" data-reveal>
         <p className="kicker">Pit wall</p>
         <h2>Run a reality check.</h2>
-        <p>Move the sliders and watch the rule engine react. Try a 15-year-old car with 5,000 km, or an asking price 30% under market.</p>
+        <p>Pick a car and move the sliders: the trained price model and the flag rules react live. Try a 10-year-old car with 5,000 km, or an asking price 35% under market.</p>
       </div>
 
       <div className="pit__grid" data-reveal>
         <form className="pit__controls" onSubmit={(e) => e.preventDefault()}>
           <fieldset className="seg">
             <legend>Model</legend>
-            {PIT_CARS.map((id) => [id, CARS[id]]).map(([id, c]) => (
-              <label key={id} className={carId === id ? "is-on" : ""}>
-                <input type="radio" name="car" value={id} checked={carId === id} onChange={() => setCarId(id)} />
-                {c.make} {c.model.split(" ")[0]}
+            {!models && <span className="mono">Loading market…</span>}
+            {models?.map((c, i) => (
+              <label key={c.model} className={pick === i ? "is-on" : ""}>
+                <input type="radio" name="car" value={i} checked={pick === i} onChange={() => setPick(i)} />
+                {c.model}
               </label>
             ))}
           </fieldset>
-          <Range label="Year" value={year} min={2008} max={NOW} step={1} onChange={setYear} out={year} />
-          <Range label="Odometer" value={km} min={0} max={300000} step={500} onChange={setKm} out={fmtKm(km)} />
+          <Range label="Year" value={year} min={2005} max={NOW} step={1} onChange={setYear} out={year} />
+          <Range label="Odometer" value={km} min={0} max={250000} step={500} onChange={setKm} out={fmtKm(km)} />
           <Range label="Asking vs fair" value={askPct} min={-50} max={40} step={1} onChange={setAskPct}
-            out={`${askPct > 0 ? "+" : ""}${askPct}% · ${fmtINR(listing.selling_price)}`} />
+            out={`${askPct > 0 ? "+" : ""}${askPct}%${listing ? ` · ${fmtINR(listing.selling_price)}` : ""}`} />
           <label className="pit__select">
             <span>Ownership</span>
             <select value={owner} onChange={(e) => setOwner(e.target.value)}>
@@ -218,28 +241,35 @@ function PitWall() {
           </label>
         </form>
 
-        <div className={`telemetry telemetry--${r.verdict}`} aria-live="polite">
-          <div className="telemetry__top">
-            <span className="mono">Verdict</span>
-            <strong>{VERDICT[r.verdict].label}</strong>
-            <span>{VERDICT[r.verdict].short}</span>
+        {r ? (
+          <div className={`telemetry telemetry--${r.verdict}`} aria-live="polite">
+            <div className="telemetry__top">
+              <span className="mono">Verdict</span>
+              <strong>{VERDICT[r.verdict].label}</strong>
+              <span>{VERDICT[r.verdict].short}</span>
+            </div>
+            <div className="meter">
+              <div className="meter__band" style={{ left: pos(r.fairLow), right: `calc(100% - ${pos(r.fairHigh)})` }} />
+              <div className="meter__ask" style={{ left: pos(listing.selling_price) }}><span>Asking</span></div>
+              <div className="meter__labels mono"><span>{fmtINR(min)}</span><span>Fair {fmtINR(r.fairLow)} – {fmtINR(r.fairHigh)}</span><span>{fmtINR(max)}</span></div>
+            </div>
+            <dl className="telemetry__stats">
+              <div><dt>Usage</dt><dd>{fmtKm(r.kmPerYear)}<small>/yr</small></dd></div>
+              <div><dt>Upkeep, next year</dt><dd>{fmtINR(r.maintenance[0])}</dd></div>
+              <div><dt>Flags</dt><dd>{r.flags.length}</dd></div>
+            </dl>
+            <ul className="telemetry__flags">
+              {r.flags.length === 0 && <li className="is-green"><b>All clear.</b> Price, mileage and ownership line up for a {NOW - year}-year-old {car.model}.</li>}
+              {r.flags.map((f) => <li key={f.code} className={`is-${f.level}`}><b>{f.title}.</b> {f.reason}</li>)}
+            </ul>
+            {ctx.comparables.length > 0 && (
+              <p className="telemetry__note mono">Comparable listings: {ctx.comparables.map((c) => `${c.year} · ${fmtKm(c.km)} · ${fmtINR(c.price)}`).join("  /  ")}</p>
+            )}
+            <p className="telemetry__note mono">Fair range = P10–P90 of a gradient-boosted model trained on used-car listings, at {ctx.dataYear} price levels.</p>
           </div>
-          <div className="meter">
-            <div className="meter__band" style={{ left: pos(r.fairLow), right: `calc(100% - ${pos(r.fairHigh)})` }} />
-            <div className="meter__ask" style={{ left: pos(listing.selling_price) }}><span>Asking</span></div>
-            <div className="meter__labels mono"><span>{fmtINR(min)}</span><span>Fair {fmtINR(r.fairLow)} – {fmtINR(r.fairHigh)}</span><span>{fmtINR(max)}</span></div>
-          </div>
-          <dl className="telemetry__stats">
-            <div><dt>Usage</dt><dd>{fmtKm(r.kmPerYear)}<small>/yr</small></dd></div>
-            <div><dt>Upkeep, next year</dt><dd>{fmtINR(r.maintenance[0])}</dd></div>
-            <div><dt>Flags</dt><dd>{r.flags.length}</dd></div>
-          </dl>
-          <ul className="telemetry__flags">
-            {r.flags.length === 0 && <li className="is-green"><b>All clear.</b> Price, mileage and ownership line up for a {NOW - year}-year-old {car.model}.</li>}
-            {r.flags.map((f) => <li key={f.code} className={`is-${f.level}`}><b>{f.title}.</b> {f.reason}</li>)}
-          </ul>
-          <p className="telemetry__note mono">Preview: rules run live here; the fair price is a demo curve until the trained model API is connected.</p>
-        </div>
+        ) : (
+          <div className="telemetry" aria-live="polite"><p className="telemetry__note mono">{error || "Pricing…"}</p></div>
+        )}
       </div>
     </section>
   );

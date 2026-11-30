@@ -8,3 +8,10 @@ dist
 .next-build/
 .playwright-cli/
 output/
+
+# secrets: Supabase keys, admin password
+.env
+.env*.local
+
+# CarDekho CSVs (Kaggle licence) and derived splits: rebuilt by npm run train
+/data/

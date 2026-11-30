@@ -3,6 +3,9 @@ export type AssessmentListing = {
   km_driven: number;
   selling_price: number;
   fair_price: number;
+  /** model P10 / P90; without them a ±PRICE_BAND band is drawn around fair_price */
+  fair_low?: number;
+  fair_high?: number;
   owner: string;
 };
 export type AssessmentCar = {
@@ -14,7 +17,11 @@ export type AssessmentCar = {
 // below is deterministic so every flag can be explained in plain language.
 
 export const PRICE_BAND = 0.07; // ± band drawn around the fair price (≈ target hold-out MAPE)
-const OWNER_RANK: Record<string, number> = {
+// Flag cut-offs: price gap vs fair price, and km/yr as a multiple of normal use for the model.
+// scripts/evaluate.mjs tunes priceLow / kmLow on simulated tampering and stores them in the model JSON.
+export const DEFAULT_THRESHOLDS = { priceLow: 0.2, priceHigh: 0.1, kmLow: 0.25, kmHigh: 3 };
+export type Thresholds = typeof DEFAULT_THRESHOLDS;
+export const OWNER_RANK: Record<string, number> = {
   "First Owner": 1,
   "Second Owner": 2,
   "Third Owner": 3,
@@ -26,6 +33,7 @@ export function assess(
   listing: AssessmentListing,
   car: AssessmentCar,
   now = new Date().getFullYear(),
+  th: Thresholds = DEFAULT_THRESHOLDS,
 ) {
   const age = Math.max(now - listing.year, 0.5);
   const kmPerYear = Math.round(listing.km_driven / age);
@@ -39,14 +47,22 @@ export function assess(
   }[] = [];
   const pct = Math.round(Math.abs(gap) * 100);
 
-  if (gap <= -0.2)
+  if (listing.year > now)
+    flags.push({
+      level: "red",
+      code: "FUTURE_YEAR",
+      title: "Model year in the future",
+      reason: `The listing claims a ${listing.year} car in ${now}. The registration year has been edited or mistyped: check the RC book.`,
+    });
+
+  if (gap <= -th.priceLow)
     flags.push({
       level: "red",
       code: "PRICE_TOO_LOW",
       title: "Priced far below market",
       reason: `Asking is ${pct}% under the fair estimate. Genuine sellers rarely leave this much on the table: ask about accident, flood or pending-loan history before paying anything.`,
     });
-  else if (gap >= 0.1)
+  else if (gap >= th.priceHigh)
     flags.push({
       level: "amber",
       code: "PRICE_HIGH",
@@ -55,19 +71,19 @@ export function assess(
     });
 
   const typical = car.typicalKmYear;
-  if (age >= 3 && kmPerYear < typical / 4)
+  if (age >= 3 && kmPerYear < typical * th.kmLow)
     flags.push({
       level: "red",
       code: "ODOMETER_SUSPECT",
       title: "Mileage implausibly low",
-      reason: `${fmtKm(kmPerYear)}/year over ${Math.round(age)} years is under a quarter of normal use for this model (${fmtKm(typical)}/year). Check service records for a rolled-back odometer.`,
+      reason: `${fmtKm(kmPerYear)}/year over ${Math.round(age)} years is under ${Math.round(th.kmLow * 100)}% of normal use for this model (${fmtKm(typical)}/year). Check service records for a rolled-back odometer.`,
     });
-  else if (kmPerYear > typical * 3)
+  else if (kmPerYear > typical * th.kmHigh)
     flags.push({
       level: "amber",
       code: "HEAVY_USE",
       title: "Very heavy use",
-      reason: `${fmtKm(kmPerYear)}/year is over 3× normal use for this model. Expect worn clutch, suspension and brakes.`,
+      reason: `${fmtKm(kmPerYear)}/year is over ${th.kmHigh}× normal use for this model. Expect worn clutch, suspension and brakes.`,
     });
 
   if (owners >= 3)
@@ -77,6 +93,14 @@ export function assess(
       title: `${owners >= 4 ? "4+" : "3"} previous owners`,
       reason:
         "Frequent changes of hands can hide recurring faults. Ask each owner's service invoices.",
+    });
+
+  if (owners === 0 && age > 2)
+    flags.push({
+      level: "amber",
+      code: "OLD_TEST_DRIVE",
+      title: "Old 'test drive' car",
+      reason: `Test-drive cars are normally sold within a year; this one is ${Math.round(age)} years old. Ask why it was never registered to an owner.`,
     });
 
   const verdict = flags.some((f) => f.level === "red")
@@ -90,8 +114,8 @@ export function assess(
     gap,
     flags,
     verdict,
-    fairLow: listing.fair_price * (1 - PRICE_BAND),
-    fairHigh: listing.fair_price * (1 + PRICE_BAND),
+    fairLow: listing.fair_low ?? listing.fair_price * (1 - PRICE_BAND),
+    fairHigh: listing.fair_high ?? listing.fair_price * (1 + PRICE_BAND),
     maintenance: maintenanceForecast(
       car.maintenanceBase,
       age,
@@ -116,18 +140,6 @@ export function maintenanceForecast(
           1000,
       ) * 1000,
   );
-}
-
-// Demo-only fair price for the landing-page "try it" widget (the real one comes from the trained model).
-// shortcut: exponential depreciation + km penalty, replace with an API call to the model.
-export function demoFairPrice(
-  car: AssessmentCar,
-  year: number,
-  km: number,
-  now = new Date().getFullYear(),
-) {
-  const age = Math.max(now - year, 0);
-  return car.newPrice * 0.9 ** age * Math.max(0.6, 1 - km / 400000);
 }
 
 export const VERDICT = {

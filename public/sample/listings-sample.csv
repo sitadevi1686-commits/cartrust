@@ -1,0 +1,166 @@
+name,year,selling_price,km_driven,fuel,seller_type,transmission,owner,engine,max_power,seats
+Ford EcoSport 1.5 Titanium,2011,163000,79073,Petrol,Dealer,Manual,First Owner,1498 CC,98 bhp,5
+Mercedes-Benz E-Class E250,2020,5786000,5886,Diesel,Dealer,Automatic,First Owner,2143 CC,201 bhp,5
+Ford EcoSport 1.5 Titanium,2009,148000,128846,Petrol,Individual,Manual,First Owner,1498 CC,98 bhp,5
+Mercedes-Benz E-Class E250,2006,388000,137401,Diesel,Individual,Manual,Second Owner,2143 CC,201 bhp,5
+Hyundai Creta 1.6 SX,2019,1093000,26365,Petrol,Individual,Manual,First Owner,1582 CC,126 bhp,5
+Mahindra XUV500 W8,2014,365000,204351,Petrol,Individual,Manual,First Owner,2179 CC,140 bhp,7
+Mercedes-Benz E-Class E250,2012,1269000,75136,Diesel,Individual,Manual,Third Owner,2143 CC,201 bhp,5
+Toyota Innova 2.5 G,2008,128000,228717,Petrol,Individual,Manual,Fourth & Above Owner,2494 CC,100 bhp,7
+Hyundai i20 Asta,2020,653000,6959,Petrol,Individual,Automatic,Third Owner,1197 CC,82 bhp,5
+BMW 3 Series 320d,2020,4479000,4125,Petrol,Individual,Manual,Second Owner,1995 CC,188 bhp,5
+Toyota Innova 2.5 G,2008,115000,293868,Diesel,Dealer,Manual,First Owner,2494 CC,100 bhp,7
+Mahindra XUV500 W8,2019,753000,96118,Petrol,Dealer,Manual,First Owner,2179 CC,140 bhp,7
+BMW 3 Series 320d,2009,691000,107859,Petrol,Individual,Manual,Third Owner,1995 CC,188 bhp,5
+Maruti Wagon R LXI,2011,82000,120508,Diesel,Individual,Manual,First Owner,998 CC,67 bhp,5
+Toyota Innova 2.5 G,2017,740000,83377,Petrol,Individual,Manual,First Owner,2494 CC,100 bhp,7
+Maruti Alto 800 LXI,2016,178000,21368,Petrol,Dealer,Manual,First Owner,796 CC,47 bhp,5
+Maruti Swift Dzire VDI,2010,99000,207009,Petrol,Trustmark Dealer,Manual,Fourth & Above Owner,1248 CC,74 bhp,5
+Maruti Swift Dzire VDI,2012,130000,143853,Petrol,Dealer,Manual,Third Owner,1248 CC,74 bhp,5
+Toyota Innova 2.5 G,2015,555000,74080,Diesel,Trustmark Dealer,Automatic,Third Owner,2494 CC,100 bhp,7
+Mahindra XUV500 W8,2017,672000,21367,Petrol,Individual,Manual,First Owner,2179 CC,140 bhp,7
+Maruti Wagon R LXI,2018,298000,13774,Petrol,Trustmark Dealer,Manual,First Owner,998 CC,67 bhp,5
+Maruti Alto 800 LXI,2013,89000,65669,Petrol,Individual,Manual,First Owner,796 CC,47 bhp,5
+Mercedes-Benz E-Class E250,2020,5786000,651,Diesel,Dealer,Automatic,First Owner,2143 CC,201 bhp,5
+BMW 3 Series 320d,2019,3505000,15360,Petrol,Individual,Automatic,First Owner,1995 CC,188 bhp,5
+Mercedes-Benz E-Class E250,2020,5534000,4172,Petrol,Individual,Automatic,First Owner,2143 CC,201 bhp,5
+Maruti Wagon R LXI,2014,138000,85292,Petrol,Individual,Manual,Fourth & Above Owner,998 CC,67 bhp,5
+Maruti Wagon R LXI,2011,99000,111037,Petrol,Individual,Manual,First Owner,998 CC,67 bhp,5
+Toyota Innova 2.5 G,2009,195000,230823,Petrol,Individual,Manual,First Owner,2494 CC,100 bhp,7
+Maruti Alto 800 LXI,2016,140000,65471,Petrol,Individual,Automatic,First Owner,796 CC,47 bhp,5
+Hyundai Creta 1.6 SX,2012,347000,157857,Diesel,Dealer,Manual,First Owner,1582 CC,126 bhp,5
+Maruti Swift Dzire VDI,2005,50000,57388,Diesel,Individual,Manual,First Owner,1248 CC,74 bhp,5
+Maruti Alto 800 LXI,2020,275000,8052,Diesel,Dealer,Automatic,First Owner,796 CC,47 bhp,5
+Maruti Wagon R LXI,2019,345000,12483,Diesel,Dealer,Manual,First Owner,998 CC,67 bhp,5
+Mahindra XUV500 W8,2016,591000,102651,Diesel,Individual,Manual,Second Owner,2179 CC,140 bhp,7
+Honda City i-VTEC V,2008,112000,159614,Diesel,Individual,Manual,First Owner,1497 CC,117 bhp,5
+BMW 3 Series 320d,2013,1079000,59448,Petrol,Individual,Automatic,Second Owner,1995 CC,188 bhp,5
+Mahindra XUV500 W8,2017,637000,88732,Diesel,Individual,Automatic,First Owner,2179 CC,140 bhp,7
+Honda City i-VTEC V,2013,304000,113857,Diesel,Individual,Manual,First Owner,1497 CC,117 bhp,5
+Ford EcoSport 1.5 Titanium,2017,599000,48257,Diesel,Individual,Manual,First Owner,1498 CC,98 bhp,5
+Toyota Innova 2.5 G,2020,1235000,19705,Diesel,Individual,Manual,Second Owner,2494 CC,100 bhp,7
+Maruti Swift Dzire VDI,2007,53000,231871,Petrol,Individual,Manual,First Owner,1248 CC,74 bhp,5
+Maruti Swift Dzire VDI,2005,50000,203002,Diesel,Individual,Manual,First Owner,1248 CC,74 bhp,5
+Hyundai i20 Asta,2005,64000,145034,Diesel,Dealer,Manual,First Owner,1197 CC,82 bhp,5
+Ford EcoSport 1.5 Titanium,2020,779000,9981,Petrol,Individual,Manual,First Owner,1498 CC,98 bhp,5
+Honda City i-VTEC V,2005,81000,224675,Diesel,Individual,Automatic,First Owner,1497 CC,117 bhp,5
+Hyundai Creta 1.6 SX,2009,223000,69733,Petrol,Individual,Manual,First Owner,1582 CC,126 bhp,5
+Hyundai Creta 1.6 SX,2017,748000,50460,Petrol,Individual,Manual,First Owner,1582 CC,126 bhp,5
+Maruti Wagon R LXI,2015,135560,48749,Petrol,Dealer,Manual,First Owner,998 CC,67 bhp,5
+Honda City i-VTEC V,2014,341000,82879,Petrol,Individual,Manual,First Owner,1497 CC,117 bhp,5
+Toyota Innova 2.5 G,2019,943000,25023,Petrol,Individual,Manual,Third Owner,2494 CC,100 bhp,7
+Toyota Innova 2.5 G,2015,471000,141271,Diesel,Individual,Manual,Second Owner,2494 CC,100 bhp,7
+Hyundai i20 Asta,2010,124000,129597,Diesel,Individual,Manual,First Owner,1197 CC,82 bhp,5
+Mercedes-Benz E-Class E250,2005,515000,111537,Petrol,Individual,Manual,First Owner,2143 CC,201 bhp,5
+Maruti Wagon R LXI,2012,83000,62428,Diesel,Individual,Manual,First Owner,998 CC,67 bhp,5
+Maruti Swift Dzire VDI,2020,790000,9858,Diesel,Dealer,Manual,Second Owner,1248 CC,74 bhp,5
+Toyota Innova 2.5 G,2006,95000,185161,Petrol,Individual,Manual,First Owner,2494 CC,100 bhp,7
+Hyundai Creta 1.6 SX,2007,131000,208021,Petrol,Individual,Manual,Second Owner,1582 CC,126 bhp,5
+Toyota Innova 2.5 G,2012,441000,16052,Diesel,Individual,Manual,Second Owner,2494 CC,100 bhp,7
+Mahindra XUV500 W8,2007,106000,200184,Petrol,Individual,Manual,First Owner,2179 CC,140 bhp,7
+Tata Nexon XZ,2015,292000,38862,Petrol,Individual,Manual,First Owner,1198 CC,108 bhp,5
+Maruti Alto 800 LXI,2006,20343,63051,Diesel,Individual,Manual,First Owner,796 CC,47 bhp,5
+Maruti Alto 800 LXI,2018,242000,11547,Petrol,Individual,Manual,First Owner,796 CC,47 bhp,5
+Maruti Alto 800 LXI,2019,245000,9852,Petrol,Dealer,Manual,Second Owner,796 CC,47 bhp,5
+Tata Nexon XZ,2014,341000,66975,Petrol,Individual,Manual,First Owner,1198 CC,108 bhp,5
+BMW 3 Series 320d,2011,726000,164800,Diesel,Individual,Automatic,First Owner,1995 CC,188 bhp,5
+Maruti Wagon R LXI,2018,243000,16060,Petrol,Individual,Automatic,Second Owner,998 CC,67 bhp,5
+Maruti Wagon R LXI,2019,356000,8472,Diesel,Individual,Manual,First Owner,998 CC,67 bhp,5
+Hyundai i20 Asta,2006,54000,225280,Diesel,Individual,Manual,First Owner,1197 CC,82 bhp,5
+Hyundai Creta 1.6 SX,2004,59000,291095,Petrol,Individual,Manual,First Owner,1582 CC,126 bhp,5
+Toyota Innova 2.5 G,2005,72000,449222,Diesel,Individual,Manual,Second Owner,2494 CC,100 bhp,7
+Maruti Wagon R LXI,2006,42000,114195,Petrol,Individual,Manual,First Owner,998 CC,67 bhp,5
+Ford EcoSport 1.5 Titanium,2016,454000,40671,Petrol,Trustmark Dealer,Manual,Second Owner,1498 CC,98 bhp,5
+Hyundai i20 Asta,2009,92000,174165,Diesel,Individual,Manual,First Owner,1197 CC,82 bhp,5
+BMW 3 Series 320d,2016,1916000,44746,Diesel,Individual,Automatic,Third Owner,1995 CC,188 bhp,5
+Mercedes-Benz E-Class E250,2011,1401000,65271,Petrol,Trustmark Dealer,Automatic,First Owner,2143 CC,201 bhp,5
+Mercedes-Benz E-Class E250,2006,435000,167286,Petrol,Individual,Automatic,Third Owner,2143 CC,201 bhp,5
+Honda City i-VTEC V,2014,462000,36057,Diesel,Individual,Manual,Fourth & Above Owner,1497 CC,117 bhp,5
+Hyundai i20 Asta,2017,487000,6396,Petrol,Dealer,Automatic,First Owner,1197 CC,82 bhp,5
+Mercedes-Benz E-Class E250,2011,1221000,83376,Petrol,Individual,Automatic,First Owner,2143 CC,201 bhp,5
+Honda City i-VTEC V,2016,276000,91890,Diesel,Individual,Manual,First Owner,1497 CC,117 bhp,5
+Maruti Wagon R LXI,2008,44000,119210,Petrol,Individual,Manual,Second Owner,998 CC,67 bhp,5
+BMW 3 Series 320d,2014,1517000,74638,Diesel,Trustmark Dealer,Manual,First Owner,1995 CC,188 bhp,5
+Maruti Wagon R LXI,2015,195000,48749,Petrol,Dealer,Manual,First Owner,998 CC,67 bhp,5
+Hyundai Creta 1.6 SX,2009,134000,152963,Petrol,Individual,Manual,Third Owner,1582 CC,126 bhp,5
+Ford EcoSport 1.5 Titanium,2014,271000,139459,Diesel,Dealer,Manual,First Owner,1498 CC,98 bhp,5
+Mahindra XUV500 W8,2013,345000,146541,Petrol,Individual,Manual,Fourth & Above Owner,2179 CC,140 bhp,7
+Tata Nexon XZ,2017,528000,44011,Petrol,Individual,Manual,First Owner,1198 CC,108 bhp,5
+Maruti Swift Dzire VDI,2020,741000,7249,Petrol,Dealer,Manual,First Owner,1248 CC,74 bhp,5
+Tata Nexon XZ,2019,584000,28615,Petrol,Individual,Manual,Third Owner,1198 CC,108 bhp,5
+Maruti Wagon R LXI,2007,41000,5431,Petrol,Individual,Manual,First Owner,998 CC,67 bhp,5
+Mahindra XUV500 W8,2015,471000,120961,Diesel,Individual,Manual,Test Drive Car,2179 CC,140 bhp,7
+Tata Nexon XZ,2016,439000,88824,Diesel,Individual,Manual,First Owner,1198 CC,108 bhp,5
+Hyundai i20 Asta,2016,428000,37061,Diesel,Dealer,Manual,First Owner,1197 CC,82 bhp,5
+Maruti Wagon R LXI,2018,309000,24785,Petrol,Individual,Manual,First Owner,998 CC,67 bhp,5
+BMW 3 Series 320d,2019,2802000,18223,Diesel,Individual,Manual,Second Owner,1995 CC,188 bhp,5
+Mercedes-Benz E-Class E250,2019,4478000,16921,Diesel,Dealer,Manual,First Owner,2143 CC,201 bhp,5
+Hyundai i20 Asta,2005,61000,150222,Diesel,Individual,Automatic,First Owner,1197 CC,82 bhp,5
+Toyota Innova 2.5 G,2012,346000,111684,Petrol,Individual,Manual,First Owner,2494 CC,100 bhp,7
+Mercedes-Benz E-Class E250,2006,436000,200245,Petrol,Individual,Automatic,Fourth & Above Owner,2143 CC,201 bhp,5
+Ford EcoSport 1.5 Titanium,2007,104000,181351,Diesel,Individual,Manual,Second Owner,1498 CC,98 bhp,5
+Toyota Innova 2.5 G,2011,317000,166624,Diesel,Individual,Automatic,First Owner,2494 CC,100 bhp,7
+Ford EcoSport 1.5 Titanium,2010,161000,123674,Diesel,Individual,Automatic,Third Owner,1498 CC,98 bhp,5
+Mahindra XUV500 W8,2017,753000,96118,Petrol,Dealer,Manual,First Owner,2179 CC,140 bhp,7
+Maruti Wagon R LXI,2004,34000,97375,Petrol,Individual,Manual,First Owner,998 CC,67 bhp,5
+Maruti Wagon R LXI,2006,34000,193420,Diesel,Trustmark Dealer,Manual,First Owner,998 CC,67 bhp,5
+Mercedes-Benz E-Class E250,2009,1109000,59279,Petrol,Individual,Automatic,First Owner,2143 CC,201 bhp,5
+Tata Nexon XZ,2014,336000,35055,Diesel,Individual,Automatic,Second Owner,1198 CC,108 bhp,5
+Maruti Wagon R LXI,2011,54000,107609,Diesel,Individual,Manual,First Owner,998 CC,67 bhp,5
+Maruti Alto 800 LXI,2012,90000,52550,Diesel,Individual,Manual,Second Owner,796 CC,47 bhp,5
+BMW 3 Series 320d,2017,3688000,36135,Petrol,Individual,Automatic,First Owner,1995 CC,188 bhp,5
+Maruti Swift Dzire VDI,2011,115000,167749,Petrol,Individual,Manual,Test Drive Car,1248 CC,74 bhp,5
+Maruti Alto 800 LXI,2015,116000,18479,Diesel,Individual,Manual,Third Owner,796 CC,47 bhp,5
+Honda City i-VTEC V,2017,658000,41218,Petrol,Individual,Manual,Second Owner,1497 CC,117 bhp,5
+Ford EcoSport 1.5 Titanium,2007,75000,211401,Diesel,Individual,Manual,First Owner,1498 CC,98 bhp,5
+Maruti Alto 800 LXI,2017,210000,14256,Petrol,Individual,Manual,First Owner,796 CC,47 bhp,5
+Tata Nexon XZ,2011,133000,139660,Petrol,Dealer,Manual,Second Owner,1198 CC,108 bhp,5
+Mahindra XUV500 W8,2006,91000,261518,Petrol,Individual,Manual,First Owner,2179 CC,140 bhp,7
+Maruti Wagon R LXI,2007,41000,25915,Petrol,Individual,Manual,First Owner,998 CC,67 bhp,5
+Toyota Innova 2.5 G,2004,64000,333380,Petrol,Individual,Manual,First Owner,2494 CC,100 bhp,7
+Toyota Innova 2.5 G,2016,511000,123953,Diesel,Individual,Manual,Second Owner,2494 CC,100 bhp,7
+Toyota Innova 2.5 G,2008,131000,207720,Diesel,Individual,Manual,Second Owner,2494 CC,100 bhp,7
+Maruti Swift Dzire VDI,2010,99000,130134,Diesel,Individual,Manual,Second Owner,1248 CC,74 bhp,5
+Mahindra XUV500 W8,2011,192000,248662,Diesel,Trustmark Dealer,Manual,First Owner,2179 CC,140 bhp,7
+Tata Nexon XZ,2008,101000,162192,Petrol,Individual,Manual,First Owner,1198 CC,108 bhp,5
+Hyundai Creta 1.6 SX,2011,235000,141550,Diesel,Individual,Manual,Second Owner,1582 CC,126 bhp,5
+Tata Nexon XZ,2020,786000,8099,Petrol,Individual,Automatic,Second Owner,1198 CC,108 bhp,5
+Mercedes-Benz E-Class E250,2006,221617,200245,Petrol,Individual,Automatic,Fourth & Above Owner,2143 CC,201 bhp,5
+Hyundai i20 Asta,2004,53000,160269,Petrol,Dealer,Manual,Second Owner,1197 CC,82 bhp,5
+Maruti Swift Dzire VDI,2015,301000,82099,Petrol,Individual,Manual,First Owner,1248 CC,74 bhp,5
+Maruti Wagon R LXI,2009,83000,62428,Diesel,Individual,Manual,First Owner,998 CC,67 bhp,5
+BMW 3 Series 320d,2005,339000,27461,Diesel,Individual,Manual,Fourth & Above Owner,1995 CC,188 bhp,5
+Maruti Wagon R LXI,2017,222000,30788,Petrol,Dealer,Automatic,Second Owner,998 CC,67 bhp,5
+BMW 3 Series 320d,2020,4288000,5784,Diesel,Individual,Manual,First Owner,1995 CC,188 bhp,5
+Hyundai Creta 1.6 SX,2015,474000,48067,Diesel,Individual,Manual,First Owner,1582 CC,126 bhp,5
+Ford EcoSport 1.5 Titanium,2012,208000,119611,Petrol,Individual,Manual,First Owner,1498 CC,98 bhp,5
+Toyota Innova 2.5 G,2006,109000,125161,Diesel,Dealer,Manual,First Owner,2494 CC,100 bhp,7
+Mercedes-Benz E-Class E250,2019,5037000,19092,Petrol,Individual,Automatic,Third Owner,2143 CC,201 bhp,5
+Maruti Swift Dzire VDI,2017,418000,20144,Petrol,Dealer,Manual,First Owner,1248 CC,74 bhp,5
+Maruti Wagon R LXI,2008,54000,107609,Diesel,Individual,Manual,First Owner,998 CC,67 bhp,5
+Hyundai i20 Asta,2017,487000,58214,Petrol,Dealer,Automatic,First Owner,1197 CC,82 bhp,5
+Mahindra XUV500 W8,2005,96000,283601,Petrol,Individual,Manual,First Owner,2179 CC,140 bhp,7
+Hyundai Creta 1.6 SX,2017,944000,4905,Petrol,Individual,Manual,Third Owner,1582 CC,126 bhp,5
+Honda City i-VTEC V,2013,276000,91890,Diesel,Individual,Manual,First Owner,1497 CC,117 bhp,5
+Hyundai i20 Asta,2005,71000,158664,Petrol,Trustmark Dealer,Manual,First Owner,1197 CC,82 bhp,5
+Maruti Wagon R LXI,2011,82000,35497,Diesel,Individual,Manual,First Owner,998 CC,67 bhp,5
+Maruti Wagon R LXI,2015,184000,74894,Petrol,Dealer,Manual,First Owner,998 CC,67 bhp,5
+Mercedes-Benz E-Class E250,2004,435000,135441,Petrol,Individual,Automatic,First Owner,2143 CC,201 bhp,5
+Hyundai Creta 1.6 SX,2010,230000,117756,Petrol,Dealer,Manual,First Owner,1582 CC,126 bhp,5
+Maruti Alto 800 LXI,2017,112467,14256,Petrol,Individual,Manual,First Owner,796 CC,47 bhp,5
+Hyundai i20 Asta,2013,195000,36898,Petrol,Individual,Manual,Second Owner,1197 CC,82 bhp,5
+Ford EcoSport 1.5 Titanium,2011,189000,95159,Diesel,Dealer,Manual,First Owner,1498 CC,98 bhp,5
+Maruti Alto 800 LXI,2006,30000,63051,Diesel,Individual,Manual,First Owner,796 CC,47 bhp,5
+Ford EcoSport 1.5 Titanium,2005,62000,165913,Diesel,Individual,Manual,Second Owner,1498 CC,98 bhp,5
+Tata Nexon XZ,2017,484000,28039,Petrol,Individual,Manual,First Owner,1198 CC,108 bhp,5
+Maruti Swift Dzire VDI,2015,296000,144451,Petrol,Individual,Manual,First Owner,1248 CC,74 bhp,5
+Ford EcoSport 1.5 Titanium,2019,618000,18923,Petrol,Individual,Manual,Test Drive Car,1498 CC,98 bhp,5
+Hyundai Creta 1.6 SX,2005,91000,177216,Diesel,Dealer,Manual,First Owner,1582 CC,126 bhp,5
+Honda City i-VTEC V,2019,668000,19388,Diesel,Individual,Manual,Second Owner,1497 CC,117 bhp,5
+Maruti Swift Dzire VDI,2018,494000,29369,Petrol,Individual,Manual,First Owner,1248 CC,74 bhp,5
+Maruti Wagon R LXI,2017,195000,55071,Diesel,Dealer,Manual,First Owner,998 CC,67 bhp,5
+Ford EcoSport 1.5 Titanium,2016,208000,119611,Petrol,Individual,Manual,First Owner,1498 CC,98 bhp,5
+Maruti Wagon R LXI,2018,114607,16060,Petrol,Individual,Automatic,Second Owner,998 CC,67 bhp,5
+Hyundai i20 Asta,2005,64000,142667,Petrol,Individual,Manual,Fourth & Above Owner,1197 CC,82 bhp,5
+Maruti Alto 800 LXI,2020,281000,5584,Diesel,Individual,Manual,First Owner,796 CC,47 bhp,5
+Ford EcoSport 1.5 Titanium,2006,76000,120303,Diesel,Individual,Manual,First Owner,1498 CC,98 bhp,5

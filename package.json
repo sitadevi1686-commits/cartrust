@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "test": "node --test src/lib/assess.test.js",
+    "test": "node --test src/lib/assess.test.js src/lib/model.test.js",
     "models": "node scripts/optimize-models.mjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "train": "python ml/train.py && node scripts/evaluate.mjs",
+    "predict": "node scripts/predict.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.7",

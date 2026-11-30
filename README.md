@@ -64,6 +64,17 @@ Route overlays are managed by AnimatePresence in the root provider: a red kerb w
 - Garage: Compare checkbox on every card (max 3) opens a sticky side-by-side tray (verdict, asking, gap, km/yr, upkeep).
 - Showroom: Interior camera, 4 hotspots tied to the reality check (odometer, price, service history, wheels & brakes), headlights toggle (emissive + bloom), PNG screenshot, roll-in on listing change, neighbour models prefetched into the HTTP cache.
 
+## Price model, red flags and admin panel
+
+1. Download Kaggle "Vehicle dataset from CarDekho" (nehalbirla) and put `Car details v3.csv` in `data/raw/` (gitignored; check the dataset licence on its Kaggle page).
+2. `npm run train` cleans the data, trains three quantile gradient-boosting models (P10/P50/P90 of log price, scikit-learn), exports the trees to `src/data/model/`, scores the 20% holdout, tunes the red-flag thresholds on simulated tampering (best recall at ≤ 5% false alarms) and writes `ml/report.md` (MAE, MAPE, coverage, recall).
+3. `npm run predict -- in.csv out.csv` scores any CarDekho-format CSV: fair range, verdict, `is_suspect`, flag codes and plain-language reasons.
+4. `npm test` includes a parity test: the TypeScript tree walker (`src/lib/model.ts`) must match scikit-learn on 40 golden rows.
+
+The site, the admin panel and `predict` share one code path: `src/lib/check.ts` (model + market context + comparables) on top of the rule layer in `src/lib/assess.ts`. The 3D showcase cars are outside the CarDekho market and keep their hand-set demo prices.
+
+Admin panel at `/admin`: copy `.env.example` to `.env.local` and set `ADMIN_PASSWORD`. For stored batches and the review queue, create a Supabase project, run `supabase/migrations/0001_init.sql` in its SQL editor, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server-only; also add all three to the Vercel project's environment variables). Pages: Overview, Listings, Batch check (CSV upload, `public/sample/listings-sample.csv` to try), Review queue, Rules lab and Model card.
+
 ## Data and source
 
 src/lib/assess.ts contains the original calculation rules with added types. npm test runs the original five regression tests, including all three planted red listings. src/lib/api.ts is the future getListings() API boundary. Chart values derive from listings and assess(). Assessment uses the current year, while regression fixtures explicitly use 2026.
