@@ -75,6 +75,15 @@ The site, the admin panel and `predict` share one code path: `src/lib/check.ts` 
 
 Admin panel at `/admin`: copy `.env.example` to `.env.local` and set `ADMIN_PASSWORD`. For stored batches and the review queue, create a Supabase project, run `supabase/migrations/0001_init.sql` in its SQL editor, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server-only; also add all three to the Vercel project's environment variables). Pages: Overview, Listings, Batch check (CSV upload, `public/sample/listings-sample.csv` to try), Review queue, Rules lab and Model card.
 
+## Dealer outreach (`/admin/dealers`)
+
+Finds car dealers near a city on OpenStreetMap (Overpass radius search, Nominatim fallback when Overpass is busy), looks for a published email on each dealer's website, has DeepSeek draft a personal listing proposal, and sends approved drafts from your SMTP mailbox. Setup: run `supabase/migrations/0002_dealer_outreach.sql`, then fill the "Dealer outreach" block of `.env.example` into `.env.local`.
+
+- Nothing sends without review: every draft must be approved, and sending is a dry run until `OUTREACH_SEND_LIVE=true`.
+- Each email has an unsubscribe link (`/unsubscribe`, plus one-click headers); opted-out addresses go to `suppressions` and are never emailed again. Sends are capped per rolling 24 h (`OUTREACH_DAILY_CAP`, default 40).
+- OpenStreetMap lists few dealer emails in India (Pune test: 40 dealers, 1 email, 2 websites, 5 phones). Add emails by hand, or import your own list as CSV (name, email, phone, website, city).
+- Your responsibility: send only to business addresses, identify yourself (`SENDER_NAME`, `SENDER_ADDRESS`), honour opt-outs, and follow Indian IT and data-protection law. Dealer data is © OpenStreetMap contributors (ODbL).
+
 ## Data and source
 
 src/lib/assess.ts contains the original calculation rules with added types. npm test runs the original five regression tests, including all three planted red listings. src/lib/api.ts is the future getListings() API boundary. Chart values derive from listings and assess(). Assessment uses the current year, while regression fixtures explicitly use 2026.

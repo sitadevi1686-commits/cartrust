@@ -9,6 +9,7 @@ const LINKS = [
   ["/admin/review", "Review queue"],
   ["/admin/rules", "Rules lab"],
   ["/admin/model", "Model card"],
+  ["/admin/dealers", "Dealer outreach"],
 ];
 
 export default function Nav() {

@@ -142,3 +142,27 @@
   .adm-row summary > :nth-child(n + 4) { display: none; }
   .adm-queue { grid-template-columns: 1fr; }
 }
+
+/* Dealer outreach */
+.adm-setup { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.adm-chip--ok { border-color: var(--green); color: var(--green); }
+.adm-chip--missing { border-color: var(--red); color: var(--red); }
+.adm-chip--live { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+.adm-pill--found { background: var(--steel); }
+.adm-pill--drafted { background: #e8edff; color: var(--signal); }
+.adm-pill--approved { background: var(--amber); color: var(--ink); }
+.adm-pill--sent, .adm-pill--replied { background: var(--green); color: #fff; }
+.adm-pill--failed { background: var(--red); color: #fff; }
+.adm-pill--skipped, .adm-pill--unsubscribed { background: #e3e4ea; color: var(--muted); }
+.adm-dealers td { vertical-align: middle; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.adm-actions .adm-chip { font-size: 0.78rem; padding: 0.25rem 0.65rem; }
+.adm-link { border: 0; background: none; padding: 0 0 0 0.4rem; color: var(--signal); font-size: 0.8rem; text-decoration: underline; }
+.adm-inline { display: flex; gap: 0.35rem; }
+.adm-inline input { padding: 0.3rem 0.5rem; border: 1px solid #d5d6de; border-radius: 6px; min-width: 12rem; }
+.adm-review-row td { background: #fafbff; }
+.adm-reviewbox { display: grid; gap: 0.75rem; max-width: 52rem; padding: 0.5rem 0; }
+.adm-reviewbox input, .adm-reviewbox textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #d5d6de; border-radius: 8px; background: #fff; font: inherit; color: var(--ink); }
+.adm-reviewbox textarea { resize: vertical; line-height: 1.5; }
+.adm-mail { white-space: pre-wrap; margin: 0; padding: 1rem; font: 400 0.85rem/1.5 var(--f-body); color: var(--ink-2); }
+.adm-find .adm-filters input { min-width: 18rem; }
