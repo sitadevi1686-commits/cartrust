@@ -37,7 +37,7 @@ The build directory is the standard .next directory expected by Vercel. Google f
 
 SmoothScroll registers GSAP plugins once, runs Lenis with lerp 0.1 through the GSAP ticker, and cleans up animation state across route changes. Reveal easing matches cubic-bezier(.16,1,.3,1), with 28px travel, 0.9s duration and 0.1s stagger. SplitType wraps display lines in clipping masks.
 
-The start sequence pins for 300vh with scrub 0.5; lights activate at 10/20/30/40/50%, extinguish at 60%, and the car enters during 60–85%. Each data chart pins for 100vh. Mobile below 768px halves these distances, disables parallax and replaces the asphalt strip with a horizontally scrolling top-view row. Reduced motion disables pinning, scrub, parallax, transitions, waving flags and showroom camera animation/auto-spin, and displays final content. Explicit user orbit controls remain available.
+The landing page opens on a full-screen hero film (public/video). On desktop it pins for 130% of the viewport with scrub 0.6: the film clips down to a rounded card, the Instrument Serif headline switches from white to ink through mix-blend-mode: difference, and car renders drift in at their own speeds. Phones keep the film full-screen. The 996 listing, the nine-listing track and the Inspection bay pin as before; a fixed progress rail on the right links the chapters (desktop only). Reduced motion shows the poster frame instead of the film and disables pinning, scrub, parallax, transitions, waving flags and showroom camera animation/auto-spin. Explicit user orbit controls remain available.
 
 Route overlays are managed by AnimatePresence in the root provider: a red kerb wipe for normal page navigation and a black fade into the showroom loader. Query-only garage filters preserve scroll. The drawer traps keyboard focus, closes on Escape, restores focus and pauses background smooth scrolling.
 
@@ -45,16 +45,14 @@ Route overlays are managed by AnimatePresence in the root provider: a red kerb w
 
 - public/models/gallardo.glb, gtr.glb, senna.glb: showroom, with per-model attribution from src/data/cars.ts.
 - public/thumbs/{gallardo,gtr,senna}-side.png: landing teaser; gallardo-side also in intro and OG image.
-- public/thumbs/{gallardo,gtr,senna}-top.png: editorial asphalt strip and mobile row.
 - public/thumbs/{listingId}-side.png (nine): garage cards.
 - public/img/asphalt.jpg: editorial track and flags section.
 - public/img/rumble-red.svg: flag-section kerbs.
-- public/img/rumble-white-vertical.svg: editorial strip kerb.
 - public/img/finish-line.png: footer finish band.
 - public/espn/ (judges-only demo; from the saved ESPN "History of F1 design" page, credited in the footer). Scenes live in src/components/landing/Espn.jsx:
-  - loader-base.png + loader-1..4.png: start-light page loader
-  - lead.mp4, lead-car.png, tire-front/back.png, fig-intro.svg: hero
+  - fig-2.svg: the 996 listing caption
   - big-arrow.svg, bg-1..9.jpg, fig-1..9.svg: the nine-listing sideways timeline (painted backgrounds behind our own car renders)
+- public/video/hero.mp4 (1920×950), hero-mobile.mp4 (720×1280), hero-poster.jpg, hero-mobile-poster.jpg: landing hero film and the stat band's still. Footage from YouTube, used for illustration in this judges-only demo; credited in the footer.
 - public/porsche/*.avif (six porsche.com side shots): photo-only "Porsche Line-up" listings in the garage (no 3D showroom).
 - public/models/p930.glb (1975 911 Turbo, CC BY-NC-SA 4.0), p996.glb (2000 911 Carrera, CC BY-NC-SA 4.0), gt3r.glb (911 GT3 R Rennsport, CC BY-NC 4.0): showroom and garage listings. Non-commercial licences: fine for the hackathon demo, not for a commercial product. The 930 also drives the landing-page "Inspection bay" scan (src/three/InspectionBay.jsx), loaded only when that section is near.
 - Thumbnails: run `npm run dev`, open /thumbs (or /thumbs?only=p930,gt3r) and keep the tab visible until it reports done. Dev-only; /thumbs and /api/save-thumb 404 in production.

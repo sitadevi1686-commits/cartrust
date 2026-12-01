@@ -1,30 +1,32 @@
 :root {
-  --paper: #fafbff;
-  --paper-2: #f1f1f4;
-  --ink: #010205;
-  --ink-2: #4a4b52;
-  --muted: #6b6d78;
+  /* Warm paper and ink, as in printed editorial reports */
+  --paper: #f6f1e8;
+  --paper-2: #ece5d8;
+  --ink: #16130f;
+  --ink-2: #4b463f;
+  --muted: #6e6860;
+  --hl: #e9dc6a; /* highlighted phrase on dark backgrounds */
   --signal: #1a44ea; /* brand accent: Porsche electric blue */
   --signal-deep: #1233b8;
   --asphalt: #0b0c10;
-  --glass: rgb(175 175 182 / 0.15);
+  --glass: rgb(120 105 80 / 0.12);
   --glass-dark: rgb(100 101 114 / 0.24);
   --green: #1f9d55;
   --amber: #f0b428;
   --red: #d5001c; /* red flags only */
-  --steel: #eeeff2;
+  --steel: #e8e0d1;
 
-  /* Two families: Barlow for text and labels, Barlow Condensed for display. The old serif and mono
-     roles now point at Barlow; their names stay so existing rules keep working. */
-  --f-display: var(--font-display), "Arial Narrow", sans-serif;
+  /* Two families: Instrument Serif for headlines, Mona Sans for everything else.
+     --f-display is Mona Sans too; rules using it add "condensed" (the 75% width axis) for compressed capitals. */
+  --f-serif: var(--font-serif), Georgia, serif;
   --f-body: var(--font-body), system-ui, sans-serif;
-  --f-serif: var(--f-body);
+  --f-display: var(--f-body);
   --f-mono: var(--f-body);
 
   /* Fluid type scale (utopia.fyi method, 360px → 1440px viewport). */
   --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem); /* body 16 → 18px */
   --step-1: clamp(1.15rem, 1.08rem + 0.31vw, 1.375rem); /* lead 18 → 22px */
-  --step-4: clamp(2.5rem, 1.83rem + 2.96vw, 4.5rem); /* section heading 40 → 72px */
+  --step-4: clamp(3rem, 1.6rem + 6.4vw, 8rem); /* section heading 48 → 128px: big, like the references */
   --step-5: clamp(3.2rem, 2.13rem + 4.74vw, 6.4rem); /* page heading 51 → 102px */
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -45,6 +47,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3 { font-variant-numeric: normal; }
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 400; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 img { display: block; max-width: 100%; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -55,7 +61,7 @@ a { color: inherit; }
 /* Wordmark */
 .wordmark {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font: 800 1.35rem/1 var(--f-display); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none;
+  font: 800 condensed 1.35rem/1 var(--f-display); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none;
 }
 .wordmark__tick {
   display: grid; place-items: center; width: 1.55rem; height: 1.55rem;
