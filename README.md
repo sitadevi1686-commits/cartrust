@@ -29,6 +29,8 @@ npm start
 4. Deploy. Check /, /garage, /garage?check=gal-2010-del and /showroom/gal-2011-mum.
 5. Check /opengraph-image renders a paper background, headline and gallardo-side.png.
 
+Free (Hobby) plan with a private repo: Vercel only deploys commits made by the account that owns the Vercel project. Push changes to a branch, open a pull request, and merge it from the owner's GitHub account with **Create a merge commit** (squash and rebase keep the original author, so Vercel would block them). The merge commit is the owner's, so it deploys.
+
 The build directory is the standard .next directory expected by Vercel. Google fonts are fetched at build time and self-hosted by Next. No HDR or paid API is needed. Three.js and postprocessing load only through the dynamic showroom boundary.
 
 ## Motion
