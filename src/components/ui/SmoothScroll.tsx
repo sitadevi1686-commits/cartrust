@@ -66,14 +66,11 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
             ),
           ).filter(
             (el) =>
-              !el.closest('.lights, .espn-pin, .sr, [role="dialog"], .telemetry') &&
+              !el.closest('.espn-pin, .sr, [role="dialog"], .telemetry') &&
               !el.parentElement?.closest("li,.card,.flag,.teaser__car"),
           );
           targets.forEach((el, i) => {
-            if (
-              el.matches("h1,h2") &&
-              !el.classList.contains("eyebrow-title")
-            ) {
+            if (el.matches("h1,h2")) {
               const split = new SplitType(el, { types: "lines" });
               splits.push(split);
               split.lines?.forEach((line) => {

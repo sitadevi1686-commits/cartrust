@@ -1,10 +1,4 @@
 /* Motion is progressive enhancement: content is visible before JS. */
-:root {
-  --f-display: var(--font-display), "Arial Narrow", sans-serif;
-  --f-body: var(--font-body), sans-serif;
-  --f-serif: var(--font-serif), Georgia, serif;
-  --f-mono: var(--font-mono), monospace;
-}
 html {
   scroll-behavior: auto;
   scroll-padding-top: 64px;
@@ -19,21 +13,6 @@ html {
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }
-.lights {
-  height: 100vh;
-}
-.lights__stage {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-}
-.lights__hero h1 > span {
-  clip-path: inset(0 -10% -15%);
-}
-.lights__car {
-  height: auto;
-}
-.strip__car img,
 .teaser__car img,
 .card__img img {
   height: auto;
@@ -103,51 +82,13 @@ a:not(.btn, .gbtn, .wordmark, .teaser__car):hover {
     border-color 0.3s,
     color 0.3s;
 }
-.mobile-cars {
-  display: none;
-}
 .flags::before,
 .flags::after {
   background-image: url("/img/rumble-red.svg");
 }
-.strip__curb {
-  background-image: url("/img/rumble-white-vertical.svg");
-  background-color: var(--signal);
-}
 .lp-foot__checker {
   background-image: url("/img/finish-line.png");
   background-repeat: repeat-x;
-}
-@media (min-width: 768px) and (max-width: 860px) {
-  .lede {
-    grid-template-columns: minmax(0, 1fr) 40vw;
-  }
-  .lede__strip {
-    display: block;
-  }
-}
-@media (max-width: 767px) {
-  .lede__strip {
-    display: none;
-  }
-  .mobile-cars {
-    display: flex;
-    overflow-x: auto;
-    gap: 20px;
-    padding: 20px;
-    grid-column: 1/-1;
-  }
-  .mobile-cars figure {
-    flex: 0 0 160px;
-    margin: 0;
-    text-align: center;
-  }
-  .mobile-cars img {
-    margin: auto;
-  }
-  .mobile-cars figcaption {
-    margin-top: 14px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -157,42 +98,6 @@ a:not(.btn, .gbtn, .wordmark, .teaser__car):hover {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .lights {
-    height: auto;
-    min-height: 100vh;
-  }
-  .lights__stage {
-    height: auto;
-    min-height: 100vh;
-  }
-  .lights__gantry,
-  .lights__question,
-  .lights__hint {
-    display: none;
-  }
-  .lights__hero {
-    position: relative;
-    left: auto;
-    top: auto;
-    translate: none;
-    opacity: 1;
-    pointer-events: auto;
-    padding: 90px 0 200px;
-  }
-  .lights__hero h1 span {
-    opacity: 1;
-    transform: none;
-  }
-  .lights__car {
-    transform: none;
-    bottom: 15px;
-  }
-  .strip {
-    position: relative;
-  }
-  .strip__car {
-    transform: translate(-50%, 20vh) !important;
-  }
   .route-wipe {
     display: none;
   }
@@ -201,22 +106,6 @@ a:not(.btn, .gbtn, .wordmark, .teaser__car):hover {
   button:hover,
   .swatch:hover {
     transform: none;
-  }
-}
-
-.lights.is-out .lights__hero h1 .line-mask:nth-child(2) span {
-  transition-delay: 0.1s;
-}
-.lights.is-out .lights__hero h1 .line-mask:nth-child(3) span {
-  transition-delay: 0.2s;
-}
-
-.lights.is-out .lights__kicker {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .lights__kicker {
-    display: none;
   }
 }
 

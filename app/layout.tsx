@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Barlow,
-  Barlow_Condensed,
-  Source_Serif_4,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Instrument_Serif, Mona_Sans } from "next/font/google";
 import { SmoothScroll } from "../src/components/ui/SmoothScroll";
 import "../src/styles/base.css";
 import "../src/styles/landing.css";
@@ -12,18 +7,9 @@ import "../src/styles/garage.css";
 import "../src/styles/showroom.css";
 import "../src/styles/motion.css";
 import "../src/styles/espn.css";
-const body = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-body",
-});
-const display = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "700", "800", "900"],
-  variable: "--font-display",
-});
-const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+// Mona Sans is variable in weight and width: the width axis gives the compressed capitals.
+const body = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-body" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   metadataBase: new URL(
@@ -50,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} ${serif.variable} ${mono.variable}`}
+      className={`${body.variable} ${serif.variable}`}
     >
       <body>
         <SmoothScroll>{children}</SmoothScroll>

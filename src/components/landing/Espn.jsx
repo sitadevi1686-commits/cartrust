@@ -18,26 +18,6 @@ const E = (f) => `/espn/${f}`;
 const RUN = LISTINGS.map((l) => ({ ...l, car_: CARS[l.car], r: assess(l, CARS[l.car]) }));
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ── Start-light loader (ESPN loader frames) ─────────────────────────── */
-export function Loader() {
-  const [step, setStep] = useState(0); // 1-4 lights on, 5 lights out, 6 gone
-  useEffect(() => {
-    if (reduced()) { setStep(6); return; }
-    const ids = [1, 2, 3, 4, 5, 6].map((s) => setTimeout(() => setStep(s), s * 380 + (s >= 5 ? 300 : 0)));
-    return () => ids.forEach(clearTimeout);
-  }, []);
-  if (step >= 6) return null;
-  return (
-    <div className={`es-loader ${step >= 5 ? "is-out" : ""}`} role="status" aria-label="Loading">
-      <div className="es-loader__brush" aria-hidden="true" />
-      <div className="es-loader__gantry" aria-hidden="true">
-        <img src={E("loader-base.png")} alt="" />
-        {[1, 2, 3, 4].map((n) => <img key={n} src={E(`loader-${n}.png`)} alt="" className={step >= n && step < 5 ? "is-on" : ""} />)}
-      </div>
-    </div>
-  );
-}
-
 /* ── Hero: era-morph video → lead car, tyres, FIG 1 ──────────────────── */
 const VIEWS = [["front", "Front"], ["orbit", "360°"], ["side", "Side"], ["top", "Top"]];
 
@@ -55,7 +35,7 @@ export function Hero() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top top", end: "+=110%", scrub: 0.6, pin: true } })
         .to(".es-hero__head", { yPercent: -60, opacity: 0, ease: "none" }, 0)
-        .to(".es-hero__porsche", { xPercent: -24, scale: 0.84, ease: "none" }, 0)
+        .to(".es-hero__porsche", { xPercent: -45, scale: 0.78, ease: "none" }, 0) // clears room for the intro on the right
         .to(".es-hero__caption, .es-hero__views", { opacity: 0, ease: "none" }, 0)
         .fromTo(".es-hero__intro", { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: "none" }, 0.35)
         .to(".es-hero__hint", { opacity: 0, ease: "none" }, 0);
@@ -63,10 +43,10 @@ export function Hero() {
     return () => mm.revert();
   }, []);
   return (
-    <section className="es-hero espn-pin" ref={ref} aria-label="Introduction">
+    <section className="es-hero espn-pin" id="listing" ref={ref} aria-labelledby="listing-title">
       <div className="es-hero__head">
-        <span className="es-tag">Used-car reality check</span>
-        <h1 className="es-serif">How to read<br />a used car</h1>
+        <span className="es-tag">[01] Meet a listing</span>
+        <h2 id="listing-title" className="es-serif">How to read<br /><em>a used car</em></h2>
       </div>
       <div className="es-hero__porsche" aria-hidden="true"><HeroCar view={view} paint={P996.paint} /></div>
       <div className="es-hero__views" role="group" aria-label="Car view">
@@ -117,7 +97,7 @@ function GapChart({ x }) {
       <circle cx={px(x.selling_price)} cy="58" r="6" fill={c} />
       <text x={px(x.selling_price)} y="40" textAnchor="middle" fill={c} className="es-chart__val">{fmtINR(x.selling_price)}</text>
       <text x="20" y="92" className="es-chart__axis">FAIR {fmtINR(x.r.fairLow)} – {fmtINR(x.r.fairHigh)}</text>
-      <text x="290" y="92" textAnchor="end" className="es-chart__axis">{x.r.gap > 0 ? "+" : ""}{Math.round(x.r.gap * 100)}%</text>
+      <text x="290" y="92" textAnchor="end" className="es-chart__axis">{Math.round(x.r.gap * 100) > 0 ? "+" : ""}{Math.round(x.r.gap * 100)}%</text>
     </svg>
   );
 }
@@ -139,15 +119,15 @@ export function NineListings() {
     return () => mm.revert();
   }, []);
   return (
-    <section className="es-nine espn-pin" ref={ref} aria-labelledby="nine-title">
+    <section className="es-nine espn-pin" id="garage-run" ref={ref} aria-labelledby="nine-title">
       <ol className="es-years" aria-hidden="true">
         {NINE.map((x, i) => <li key={x.id} className={i === active ? "is-on" : ""}><span>{x.year}</span></li>)}
       </ol>
       <div className="es-nine__track" ref={track}>
         <div className="es-nine__intro">
           <img src={E("big-arrow.svg")} alt="" className="es-nine__arrow" />
-          <span className="es-tag">The garage</span>
-          <h2 id="nine-title" className="es-serif">Nine listings.<br />Three are fakes.</h2>
+          <span className="es-tag">[02] The garage</span>
+          <h2 id="nine-title" className="es-serif">Nine listings.<br /><em>Three are fakes.</em></h2>
           <p>Scroll through every car in the demo garage, oldest first. Each one is priced against its fair range and checked for mileage and ownership red flags.</p>
         </div>
         {NINE.map((x, i) => (
@@ -219,10 +199,10 @@ export function Inspection() {
 
   const done = step > STEPS.length;
   return (
-    <section className="es-bay espn-pin" ref={ref} aria-labelledby="bay-title">
+    <section className="es-bay espn-pin" id="inspection" ref={ref} aria-labelledby="bay-title">
       <div className="es-bay__copy">
-        <span className="es-tag">Inspection bay</span>
-        <h2 id="bay-title" className="es-serif">1975 Porsche<br />911 Turbo</h2>
+        <span className="es-tag">[03] Inspection bay</span>
+        <h2 id="bay-title" className="es-serif">1975 Porsche<br /><em>911 Turbo</em></h2>
         <p>The blueprint is what the listing claims. The paint is what CarTrust has verified. Scroll to run the scan.</p>
         <ol className="es-bay__steps">
           {STEPS.map((t, i) => <li key={t} className={i < step ? "is-on" : ""}><b>{String(i + 1).padStart(2, "0")}</b>{t}</li>)}

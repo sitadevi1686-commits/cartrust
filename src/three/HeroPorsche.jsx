@@ -7,7 +7,7 @@ import { MathUtils, Vector3 } from "three";
 import { CarModel, StudioEnvironment } from "./CarModel";
 
 const STILL = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const CAM = { front: [0, 0.65, 5.9], orbit: [0, 1.6, 8.2], side: [0, 0.75, 9], top: [0, 12, 0.01] };
+const CAM = { front: [0, 0.7, 7.4], orbit: [0, 1.8, 10.6], side: [0, 0.8, 11.4], top: [0, 15, 0.01] }; // far enough that the whole car fits its panel
 const LOOK = { front: [0, 0.5, 0], orbit: [0, 0.6, 0], side: [0, 0.6, 0], top: [0, 0, 0] };
 const YAW = { front: 0, side: -Math.PI / 2, top: -Math.PI / 2 }; // front: nose at the camera; side/top: nose left
 

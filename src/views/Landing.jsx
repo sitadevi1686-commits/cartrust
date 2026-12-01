@@ -1,27 +1,26 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Loader, Hero, NineListings, Inspection, Finish } from "../components/landing/Espn";
-import { Link, useLocation } from "../lib/navigation";
+import { gsap } from "gsap";
+import { Hero, NineListings, Inspection, Finish } from "../components/landing/Espn";
+import { Link } from "../lib/navigation";
 import { Wordmark } from "../components/Wordmark";
-import { useReveal, useScrollProgress } from "../lib/hooks";
 import { assess, DEFAULT_THRESHOLDS, fmtINR, fmtKm, VERDICT } from "../lib/assess";
 import { CARS, SERIES } from "../data/cars";
-import { ALL_LISTINGS } from "../data/listings";
+import { ALL_LISTINGS, LISTINGS } from "../data/listings";
 import "../styles/landing.css";
 
-export default function Landing() {
-  const root = useRef(null);
-  const { hash } = useLocation();
-  useReveal(root);
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+export default function Landing() {
   return (
-    <main className="lp" ref={root}>
-      <Loader />
+    <main className="lp">
       <TopBar />
+      <ProgressRail />
+      <VideoHero />
       <Hero />
-      <Lede />
       <NineListings />
+      <StatBand />
       <Inspection />
       <FlagSystem />
       <PitWall />
@@ -33,12 +32,20 @@ export default function Landing() {
   );
 }
 
+// Light text over the hero film, paper bar once the film has scrolled away.
 function TopBar() {
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector(".vh");
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setSolid(!e.isIntersecting), { rootMargin: "-60px 0px 0px 0px" });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
   return (
-    <header className="lp-bar">
+    <header className={`lp-bar ${solid ? "is-solid" : ""}`}>
       <Wordmark className="wordmark--on-red" />
       <nav aria-label="Primary">
-        <a href="#problem">The problem</a>
         <a href="#flags">Flags</a>
         <a href="#pit-wall">Try it</a>
         <a href="#method">Method</a>
@@ -48,89 +55,115 @@ function TopBar() {
   );
 }
 
-const STRIP_CARS = [
-  { id: "gallardo", lane: 22, speed: 1.0, label: "2011 Gallardo", tag: "green" },
-  { id: "senna", lane: 50, speed: 1.35, label: "2020 Senna · 38% under", tag: "red" },
-  { id: "gtr", lane: 78, speed: 0.8, label: "2016 GT-R · 26,800 km/yr", tag: "amber" },
-];
-
-// ESPN's era-morph clip (75 years of F1 cars), big and sticky beside "The problem" text.
-function F1Morph({ p }) {
-  const video = useRef(null);
-  useEffect(() => { // only decode while it is on screen
-    const v = video.current;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
-    io.observe(v);
-    return () => io.disconnect();
+// Thin reading-progress line with chapter marks, fixed to the right edge (desktop only).
+const CHAPTERS = [["#listing", "Meet a listing"], ["#garage-run", "The garage"], ["#inspection", "Inspection"], ["#flags", "Flags"], ["#pit-wall", "Try it"], ["#method", "Method"]];
+function ProgressRail() {
+  const fill = useRef(null);
+  useEffect(() => {
+    const on = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      fill.current?.style.setProperty("--p", String(max > 0 ? scrollY / max : 0));
+    };
+    on();
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
   }, []);
   return (
-    <div className="lede__f1" aria-hidden="true">
-      <div className="lede__f1-stage" style={{ "--drift": p }}>
-        <video ref={video} src="/espn/lead.mp4" poster="/espn/lead-car.png" muted playsInline loop />
-        <p><img src="/espn/fig-intro.svg" alt="" />Seventy-five years of race cars in seven seconds. Every used car has lived a history like this; the listing shows you one frame.</p>
-      </div>
-    </div>
+    <nav className="rail" aria-label="Chapters">
+      <span className="rail__track" aria-hidden="true"><span className="rail__fill" ref={fill} /></span>
+      <ol>
+        {CHAPTERS.map(([href, label], i) => (
+          <li key={href}><a href={href} title={label}><span className="rail__n">{String(i + 1).padStart(2, "0")}</span><span className="rail__label">{label}</span></a></li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
-function Lede() {
+// Floating renders around the headline (the reference's scattered photos), each with its own scroll speed.
+const HERO_TILES = [
+  { src: "/thumbs/gal-2011-mum-side.png", x: 6, y: 16, w: 17, speed: -60 },
+  { src: "/espn/bg-3.jpg", x: 78, y: 10, w: 12, speed: -110 },
+  { src: "/thumbs/sen-2020-gur-side.png", x: 74, y: 64, w: 19, speed: -40 },
+  { src: "/espn/bg-7.jpg", x: 4, y: 70, w: 10, speed: -130 },
+  { src: "/thumbs/gtr-2015-hyd-side.png", x: 38, y: 84, w: 15, speed: -80 },
+];
+
+function VideoHero() {
   const ref = useRef(null);
-  const p = useScrollProgress(ref);
+  const video = useRef(null);
+  useEffect(() => {
+    const v = video.current;
+    let io;
+    if (reduced()) v.pause(); // reduced motion: the poster frame only
+    else {
+      io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+      io.observe(v);
+    }
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top top", end: "+=130%", scrub: 0.6, pin: true } });
+      tl.fromTo(".vh__frame", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(16% 24% 16% 24% round 18px)", ease: "none" }, 0)
+        .to(".vh__line--a", { xPercent: -7, ease: "none" }, 0)
+        .to(".vh__line--c", { xPercent: 7, ease: "none" }, 0)
+        .to(".vh__foot", { opacity: 0, y: 40, ease: "none" }, 0)
+        .fromTo(".vh__tile", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, ease: "none", stagger: 0.04 }, 0.15);
+      gsap.utils.toArray(".vh__tile").forEach((el) => tl.to(el, { y: Number(el.dataset.speed), ease: "none" }, 0));
+    }, ref);
+    return () => { io?.disconnect(); mm.revert(); };
+  }, []);
   return (
-    <section className="lede" id="problem" ref={ref}>
-      <F1Morph p={p} />
-      <div className="lede__text">
-        <article>
-          <h2 className="eyebrow-title" data-reveal>The problem</h2>
-          <p className="dropcap" data-reveal>
-            A first-time used-car buyer walks onto a lot with a budget and a hunch. The seller walks on with the car’s
-            entire history. That gap, between what the listing says and what the car has actually lived through, is
-            where most bad deals are made.
-          </p>
-          <p data-reveal>
-            Buyers can’t verify a car’s past, judge its condition from photos, or guess what it will cost to run for the
-            next five years. So they fall back on the asking price, which is the one number designed to be on the
-            seller’s side.
-          </p>
-        </article>
-
-        <article>
-          <h2 className="eyebrow-title" data-reveal>Three blind spots</h2>
-          <ol className="blind" data-reveal>
-            <li><b>History</b><span>Odometers can be rolled back. Ownership changes can be glossed over.</span></li>
-            <li><b>Condition</b><span>A price far below market usually has a reason the listing won’t mention.</span></li>
-            <li><b>Future cost</b><span>Age and mileage decide what the car will drain from you every year after purchase.</span></li>
-          </ol>
-        </article>
-
-        <article>
-          <h2 className="eyebrow-title" data-reveal>What we built</h2>
-          <p data-reveal>
-            The planned price model will learn from used-car sales to predict what a listing <em>should</em> cost from its year,
-            mileage, fuel, transmission and ownership. Every listing is then measured against that fair price and
-            against simple, explainable rules: kilometres per year, owner count, distance from market. The result is a
-            flag, a reason and a running-cost forecast for each car.
-          </p>
-          <aside className="pull" data-reveal>
-            “The asking price is the seller’s opinion. The fair price is the market’s.”
-          </aside>
-        </article>
+    <section className="vh espn-pin" ref={ref} aria-label="CarTrust">
+      <div className="vh__frame">
+        <video ref={video} className="vh__video" autoPlay muted loop playsInline preload="metadata" poster="/video/hero-poster.jpg" aria-hidden="true">
+          <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
+        <div className="vh__shade" aria-hidden="true" />
       </div>
-
-      <div className="mobile-cars">{STRIP_CARS.map(c=><figure key={c.id}><Image src={`/thumbs/${c.id}-top.png`} width={120} height={254} alt={c.id}/><figcaption>{c.label}</figcaption></figure>)}</div>
-      <div className="lede__strip" aria-hidden="true">
-        <div className="strip">
-          <div className="strip__curb" />
-          <div className="strip__lanes" style={{ backgroundPositionY: `${p * 1600}px` }} />
-          {STRIP_CARS.map((c) => (
-            <div className="strip__car" key={c.id}
-              style={{ left: `${c.lane}%`, transform: `translate(-50%, ${110 - p * 150 * c.speed}vh)` }}>
-              <Image width={400} height={846} src={`/thumbs/${c.id}-top.png`} alt="" />
-              <span className={`strip__tag strip__tag--${c.tag}`}>{c.label}</span>
-            </div>
-          ))}
+      {HERO_TILES.map((t) => (
+        <img key={t.src} src={t.src} alt="" aria-hidden="true" className="vh__tile" data-speed={t.speed}
+          style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}vw` }} />
+      ))}
+      <h1 className="vh__title">
+        <span className="vh__line vh__line--a">Know the car</span>
+        <span className="vh__line vh__line--b"><em>before</em></span>
+        <span className="vh__line vh__line--c">you buy it</span>
+      </h1>
+      <div className="vh__foot">
+        <p>CarTrust prices every used-car listing against a fair range, flags the ones that don’t add up, and explains each flag in plain language.</p>
+        <div className="vh__ctas">
+          <Link to="/garage" className="btn btn--light">Enter the garage</Link>
+          <a href="#pit-wall" className="btn btn--outline">Check a car now</a>
         </div>
       </div>
+      <p className="vh__hint" aria-hidden="true">Scroll</p>
+    </section>
+  );
+}
+
+// Full-bleed still from the hero film, with the one number that matters.
+const RED_SHARE = (() => {
+  const reds = LISTINGS.filter((l) => assess(l, CARS[l.car]).verdict === "red").length;
+  return { reds, total: LISTINGS.length };
+})();
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+
+function StatBand() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(".stat__bg", { yPercent: -12 }, { yPercent: 12, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } });
+    }, ref);
+    return () => mm.revert();
+  }, []);
+  return (
+    <section className="stat" ref={ref} aria-label="Key finding">
+      <img src="/video/hero-poster.jpg" alt="" className="stat__bg" aria-hidden="true" />
+      <p className="stat__text">
+        In our demo garage, <em>{WORDS[RED_SHARE.reds] ?? RED_SHARE.reds} of {WORDS[RED_SHARE.total] ?? RED_SHARE.total} listings</em> hide a red flag that the photos never show.
+      </p>
     </section>
   );
 }
@@ -145,7 +178,7 @@ function FlagSystem() {
   return (
     <section className="flags" id="flags">
       <div className="flags__head" data-reveal>
-        <p className="kicker kicker--light">Race control</p>
+        <p className="kicker kicker--light">[04] Race control</p>
         <h2>Three flags.<br />One glance.</h2>
         <p>Every listing in the garage gets exactly one flag, with the reasons written out, never a black-box score.</p>
       </div>
@@ -208,7 +241,7 @@ function PitWall() {
   return (
     <section className="pit" id="pit-wall">
       <div className="pit__head" data-reveal>
-        <p className="kicker">Pit wall</p>
+        <p className="kicker">[05] Try it</p>
         <h2>Run a reality check.</h2>
         <p>Pick a car and move the sliders: the trained price model and the flag rules react live. Try a 10-year-old car with 5,000 km, or an asking price 35% under market.</p>
       </div>
@@ -292,7 +325,7 @@ function Method() {
   return (
     <section className="method" id="method">
       <div className="method__head" data-reveal>
-        <p className="kicker">Method</p>
+        <p className="kicker">[06] Method</p>
         <h2>Five laps from raw listing to verdict.</h2>
       </div>
       <ol className="laps">
@@ -328,7 +361,7 @@ function GarageTeaser() {
             <Image width={1000} height={372} src={`/thumbs/${id}-side.png`} alt={`${c.make} ${c.model}`} loading="lazy" />
             <span className="mono">{c.make}</span>
             <strong>{c.model}</strong>
-            <em>{counts[id]} listings · view in 3D</em>
+            <em>{counts[id]} listing{counts[id] === 1 ? "" : "s"} · view in 3D</em>
           </Link>
         ))}
       </div>
@@ -348,7 +381,7 @@ function Footer() {
           {Object.values(CARS).map((c, i) => (
             <span key={c.credit.href}>{i > 0 && " · "}<a href={c.credit.href} target="_blank" rel="noreferrer">{c.credit.title}</a> by {c.credit.author} ({c.credit.license})</span>
           ))}. Studio scene adapted from FormDrive (MIT). Car makers are not affiliated with this project.
-          {" "}Demo build for judges: F1 artwork, video and engine sounds from ESPN’s “History of F1 design” feature and model photos from porsche.com are used for illustration only; neither ESPN nor Porsche is involved.
+          {" "}Demo build for judges: F1 artwork and video from ESPN’s “History of F1 design” feature and model photos from porsche.com and the hero film footage (from YouTube) are used for illustration only; none of their owners is involved.
         </p>
       </div>
     </footer>
