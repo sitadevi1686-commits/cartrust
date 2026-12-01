@@ -77,7 +77,7 @@ Admin panel at `/admin`: copy `.env.example` to `.env.local` and set `ADMIN_PASS
 
 ## Dealer outreach (`/admin/dealers`)
 
-Finds car dealers near a city on OpenStreetMap (Overpass radius search, Nominatim fallback when Overpass is busy), looks for a published email on each dealer's website, has DeepSeek draft a personal listing proposal, and sends approved drafts from your SMTP mailbox. Setup: run `supabase/migrations/0002_dealer_outreach.sql`, then fill the "Dealer outreach" block of `.env.example` into `.env.local`.
+Finds car dealers inside a circle you pick on the map (click a point, type an area, or paste a Google Maps link or "lat, lng"; 1–50 km) on OpenStreetMap (Overpass radius search, Nominatim fallback when Overpass is busy), looks for a published email on each dealer's website, has DeepSeek draft a personal listing proposal, and sends approved drafts from your SMTP mailbox. Setup: run `supabase/migrations/0002_dealer_outreach.sql`, then fill the "Dealer outreach" block of `.env.example` into `.env.local`.
 
 - Nothing sends without review: every draft must be approved, and sending is a dry run until `OUTREACH_SEND_LIVE=true`.
 - Each email has an unsubscribe link (`/unsubscribe`, plus one-click headers); opted-out addresses go to `suppressions` and are never emailed again. Sends are capped per rolling 24 h (`OUTREACH_DAILY_CAP`, default 40).

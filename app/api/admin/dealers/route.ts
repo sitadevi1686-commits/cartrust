@@ -26,9 +26,9 @@ export async function GET() {
 // Find dealers around a place and save the new ones.
 export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
-  const place = typeof b.place === "string" ? b.place.trim().slice(0, 100) : "";
+  const place = typeof b.place === "string" ? b.place.trim().slice(0, 600) : ""; // Google Maps links run long
   const radiusKm = Math.min(50, Math.max(1, Number(b.radiusKm) || 10));
-  if (!place) return NextResponse.json({ error: "Enter a city or area" }, { status: 400 });
+  if (!place) return NextResponse.json({ error: "Pick a point on the map, or enter an area or Google Maps link" }, { status: 400 });
   if (!dbConfigured()) return NextResponse.json({ error: "Supabase isn't configured" }, { status: 503 });
   try {
     const found = await searchDealers(place, radiusKm);
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
       added = data?.length ?? 0;
     }
     const n = (k: "email" | "website" | "phone") => found.dealers.filter((d) => d[k]).length;
-    return NextResponse.json({ place: found.place, source: found.source, found: found.dealers.length, added, withEmail: n("email"), withWebsite: n("website"), withPhone: n("phone") });
+    return NextResponse.json({ place: found.place, center: found.center, source: found.source, found: found.dealers.length, added, withEmail: n("email"), withWebsite: n("website"), withPhone: n("phone") });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 502 });
   }

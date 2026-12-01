@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Kpi, Notice } from "./ui";
+import AreaMap from "./AreaMap";
 
 const TABS = [
   ["all", "All"], ["found", "Found"], ["drafted", "Drafted"], ["approved", "Approved"],
@@ -23,6 +24,9 @@ export default function DealerOutreach() {
   const [msg, setMsg] = useState(null); // { tone, text }
   const [busy, setBusy] = useState("");
   const [preview, setPreview] = useState(null);
+  const [where, setWhere] = useState(""); // place name, "lat, lng" or a Google Maps link
+  const [point, setPoint] = useState(null); // centre shown on the map
+  const [radius, setRadius] = useState(5);
   const stop = useRef(false);
 
   const load = useCallback(async () => {
@@ -43,11 +47,11 @@ export default function DealerOutreach() {
 
   const find = async (e) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
     setBusy("Searching OpenStreetMap…");
     setMsg(null);
     try {
-      const r = await call("/api/admin/dealers", "POST", { place: f.get("place"), radiusKm: Number(f.get("radius")) });
+      const r = await call("/api/admin/dealers", "POST", { place: where, radiusKm: radius });
+      setPoint(r.center);
       setMsg({ tone: "green", text: `${r.found} dealers around ${r.place.split(",").slice(0, 2).join(",")} (${r.added} new). Listed contact details: ${r.withEmail} email, ${r.withWebsite} website, ${r.withPhone} phone.${r.source === "nominatim" ? " The radius search was busy, so this used the 40-result fallback search." : ""}` });
       await load();
     } catch (err) { setMsg({ tone: "red", text: err.message }); }
@@ -118,9 +122,9 @@ export default function DealerOutreach() {
 
       <section className="adm-card adm-find">
         <form onSubmit={find} className="adm-toolbar adm-filters">
-          <input name="place" required placeholder="City or area, e.g. Kharadi, Pune" aria-label="City or area" />
-          <select name="radius" defaultValue="10" aria-label="Radius">
-            {[5, 10, 25, 50].map((r) => <option key={r} value={r}>{r} km</option>)}
+          <input name="place" required value={where} onChange={(e) => setWhere(e.target.value)} placeholder="Click the map, or type an area or paste a Google Maps link" aria-label="Area, coordinates or Google Maps link" />
+          <select name="radius" value={radius} onChange={(e) => setRadius(Number(e.target.value))} aria-label="Radius">
+            {[1, 2, 5, 10, 25, 50].map((r) => <option key={r} value={r}>{r} km</option>)}
           </select>
           <button className="adm-btn" disabled={!c.db || !!busy}>Find dealers</button>
           <label className="adm-btn adm-btn--ghost">
@@ -128,7 +132,8 @@ export default function DealerOutreach() {
             <input type="file" accept=".csv,text/csv" hidden disabled={!c.db || !!busy} onChange={(e) => { importCsv(e.target.files?.[0]); e.target.value = ""; }} />
           </label>
         </form>
-        <p className="adm-muted">Dealers come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Few list an email, so look them up on their websites, add ones you know, or import your own list (columns: name, email, phone, website, city).</p>
+        <AreaMap point={point} radiusKm={radius} dealers={dealers} onPick={(lat, lon) => { setPoint({ lat, lon }); setWhere(`${lat.toFixed(5)}, ${lon.toFixed(5)}`); }} />
+        <p className="adm-muted">Click the map to pick the centre of the area (or paste a Google Maps link: open the place, then copy the address-bar or Share link). Green dots have an email. Dealers come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Few list an email, so look them up on their websites, add ones you know, or import your own list (columns: name, email, phone, website, city).</p>
       </section>
 
       {(busy || msg) && (

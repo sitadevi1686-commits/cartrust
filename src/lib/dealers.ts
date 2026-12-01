@@ -66,18 +66,77 @@ export async function nominatimDealers(place: string): Promise<OsmElement[]> {
   }));
 }
 
-/** Dealers around a place: Overpass radius search, falling back to Nominatim when Overpass is down. */
-export async function searchDealers(place: string, radiusKm: number) {
-  const g = await geocode(place);
+const num = "(-?\\d{1,3}(?:\\.\\d+)?)";
+/** A point from a Google Maps link (place pin !3d…!4d…, then ?q=/ll=, then the @lat,lng view centre) or plain "lat, lng". */
+export function parsePoint(s: string): { lat: number; lon: number } | null {
+  const m = s.match(new RegExp(`!3d${num}!4d${num}`))
+    ?? s.match(new RegExp(`[?&](?:q|query|ll|center|destination)=${num}(?:,|%2C)\\s*${num}`, "i"))
+    ?? s.match(new RegExp(`@${num},${num}`))
+    ?? s.trim().match(new RegExp(`^${num}\\s*,\\s*${num}$`));
+  if (!m) return null;
+  const lat = Number(m[1]), lon = Number(m[2]);
+  return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat, lon } : null;
+}
+
+// Short share links (maps.app.goo.gl/…) only carry the point after their redirects; follow those on Google hosts only.
+const GOOGLE = /^(maps\.app\.goo\.gl|goo\.gl|(www\.|maps\.)?google\.[a-z.]+)$/i;
+async function expandMapLink(link: string) {
+  let url = link;
+  for (let i = 0; i < 4; i++) {
+    const u = new URL(url);
+    if (u.protocol !== "https:" || !GOOGLE.test(u.hostname)) break;
+    const res = await fetch(u, { redirect: "manual", headers: { "User-Agent": UA }, signal: AbortSignal.timeout(8000) });
+    const next = res.headers.get("location");
+    if (!next) break;
+    url = new URL(next, u).toString();
+    if (parsePoint(url)) return url;
+  }
+  return url;
+}
+
+async function reverseGeocode(lat: number, lon: number) {
+  const url = `https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&lat=${lat}&lon=${lon}`;
+  const res = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "en" }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+  const hit = res?.ok ? await res.json() : null;
+  const a = hit?.address ?? {};
+  const city: string = a.city ?? a.town ?? a.county ?? a.state_district ?? a.state ?? "";
+  const area: string = a.suburb ?? a.neighbourhood ?? a.village ?? "";
+  return { label: [area, city].filter(Boolean).join(", ") || `${lat.toFixed(4)}, ${lon.toFixed(4)}`, city };
+}
+
+/** Where to search: a picked point, "lat, lng", a Google Maps link, or a place name. */
+export async function resolveArea(text: string) {
+  let point = parsePoint(text);
+  if (!point && /^https:\/\//i.test(text)) {
+    point = parsePoint(await expandMapLink(text).catch(() => text));
+    if (!point) throw new Error("That link has no map location in it. Open the place in Google Maps and copy the link from the address bar or Share.");
+  }
+  if (point) {
+    const r = await reverseGeocode(point.lat, point.lon);
+    return { ...point, label: r.label, city: r.city || r.label };
+  }
+  const g = await geocode(text);
+  return { lat: g.lat, lon: g.lon, label: g.label, city: text };
+}
+
+/** Dealers around a point or place: Overpass radius search, falling back to Nominatim when Overpass is down. */
+export async function searchDealers(where: string, radiusKm: number) {
+  const a = await resolveArea(where);
   let elements: OsmElement[], source = "overpass";
   try {
-    elements = await overpassDealers(g.lat, g.lon, radiusKm * 1000);
+    elements = await overpassDealers(a.lat, a.lon, radiusKm * 1000);
   } catch {
-    elements = await nominatimDealers(place);
+    // shortcut: the fallback searches the whole city, then keeps what falls inside the circle
+    elements = (await nominatimDealers(a.city)).filter((e) => e.lat == null || distKm(a.lat, a.lon, e.lat, e.lon!) <= radiusKm);
     source = "nominatim";
   }
-  const dealers = elements.map((e) => toDealer(e, place)).filter((d): d is FoundDealer => d !== null);
-  return { place: g.label, source, dealers };
+  const dealers = elements.map((e) => toDealer(e, a.city)).filter((d): d is FoundDealer => d !== null);
+  return { place: a.label, center: { lat: a.lat, lon: a.lon }, source, dealers };
+}
+
+function distKm(lat1: number, lon1: number, lat2: number, lon2: number) {
+  const r = Math.PI / 180, x = (lon2 - lon1) * r * Math.cos(((lat1 + lat2) / 2) * r), y = (lat2 - lat1) * r;
+  return Math.hypot(x, y) * 6371;
 }
 
 const clean = (v?: string) => v?.split(";")[0].trim() || null; // OSM packs multiple values as "a;b"
