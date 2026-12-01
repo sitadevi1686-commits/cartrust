@@ -106,7 +106,7 @@ function Lede() {
         <article>
           <h2 className="eyebrow-title" data-reveal>What we built</h2>
           <p data-reveal>
-            The planned price model will learn from used-car sales to predict what a listing <em>should</em> cost from its year,
+            Our price model learns from used-car sales to predict what a listing <em>should</em> cost from its year,
             mileage, fuel, transmission and ownership. Every listing is then measured against that fair price and
             against simple, explainable rules: kilometres per year, owner count, distance from market. The result is a
             flag, a reason and a running-cost forecast for each car.
@@ -328,7 +328,7 @@ function GarageTeaser() {
             <Image width={1000} height={372} src={`/thumbs/${id}-side.png`} alt={`${c.make} ${c.model}`} loading="lazy" />
             <span className="mono">{c.make}</span>
             <strong>{c.model}</strong>
-            <em>{counts[id]} listings · view in 3D</em>
+            <em>{counts[id]} listing{counts[id] === 1 ? "" : "s"} · view in 3D</em>
           </Link>
         ))}
       </div>
@@ -348,7 +348,7 @@ function Footer() {
           {Object.values(CARS).map((c, i) => (
             <span key={c.credit.href}>{i > 0 && " · "}<a href={c.credit.href} target="_blank" rel="noreferrer">{c.credit.title}</a> by {c.credit.author} ({c.credit.license})</span>
           ))}. Studio scene adapted from FormDrive (MIT). Car makers are not affiliated with this project.
-          {" "}Demo build for judges: F1 artwork, video and engine sounds from ESPN’s “History of F1 design” feature and model photos from porsche.com are used for illustration only; neither ESPN nor Porsche is involved.
+          {" "}Demo build for judges: F1 artwork and video from ESPN’s “History of F1 design” feature and model photos from porsche.com are used for illustration only; neither ESPN nor Porsche is involved.
         </p>
       </div>
     </footer>

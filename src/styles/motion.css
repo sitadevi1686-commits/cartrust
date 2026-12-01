@@ -1,10 +1,4 @@
 /* Motion is progressive enhancement: content is visible before JS. */
-:root {
-  --f-display: var(--font-display), "Arial Narrow", sans-serif;
-  --f-body: var(--font-body), sans-serif;
-  --f-serif: var(--font-serif), Georgia, serif;
-  --f-mono: var(--font-mono), monospace;
-}
 html {
   scroll-behavior: auto;
   scroll-padding-top: 64px;

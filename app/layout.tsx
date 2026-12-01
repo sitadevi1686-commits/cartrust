@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import {
   Barlow,
   Barlow_Condensed,
-  Source_Serif_4,
-  JetBrains_Mono,
 } from "next/font/google";
 import { SmoothScroll } from "../src/components/ui/SmoothScroll";
 import "../src/styles/base.css";
@@ -22,8 +20,6 @@ const display = Barlow_Condensed({
   weight: ["500", "700", "800", "900"],
   variable: "--font-display",
 });
-const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   metadataBase: new URL(
@@ -50,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} ${serif.variable} ${mono.variable}`}
+      className={`${body.variable} ${display.variable}`}
     >
       <body>
         <SmoothScroll>{children}</SmoothScroll>

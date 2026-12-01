@@ -117,7 +117,7 @@ function GapChart({ x }) {
       <circle cx={px(x.selling_price)} cy="58" r="6" fill={c} />
       <text x={px(x.selling_price)} y="40" textAnchor="middle" fill={c} className="es-chart__val">{fmtINR(x.selling_price)}</text>
       <text x="20" y="92" className="es-chart__axis">FAIR {fmtINR(x.r.fairLow)} – {fmtINR(x.r.fairHigh)}</text>
-      <text x="290" y="92" textAnchor="end" className="es-chart__axis">{x.r.gap > 0 ? "+" : ""}{Math.round(x.r.gap * 100)}%</text>
+      <text x="290" y="92" textAnchor="end" className="es-chart__axis">{Math.round(x.r.gap * 100) > 0 ? "+" : ""}{Math.round(x.r.gap * 100)}%</text>
     </svg>
   );
 }

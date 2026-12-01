@@ -152,7 +152,7 @@ function ListingCard({ x, onCheck, compared, compareFull, onCompare }) {
         </dl>
         <p className="fine">
           {r.flags.length ? `${r.flags.length} flag${r.flags.length > 1 ? "s" : ""}: ${r.flags.map((f) => f.title.toLowerCase()).join(", ")}.` : "No flags raised. Price, mileage and ownership line up."}
-          {" "}Gap to fair price: {r.gap > 0 ? "+" : ""}{Math.round(r.gap * 100)}%. Sold by {x.seller_type.toLowerCase()}.
+          {" "}Gap to fair price: {Math.round(r.gap * 100) > 0 ? "+" : ""}{Math.round(r.gap * 100)}%. Sold by {x.seller_type.toLowerCase()}.
         </p>
         <button className="link" onClick={onCheck}>Full reality check and running costs</button>
         <div className="card__ctas">
@@ -175,7 +175,7 @@ function CompareTray({ rows, onRemove, onClear }) {
   const lines = [
     ["Verdict", (x) => <span className={`verdict verdict--${x.r.verdict}`}>{VERDICT[x.r.verdict].label}</span>],
     ["Asking", (x) => fmtINR(x.selling_price)],
-    ["Gap to fair", (x) => `${x.r.gap > 0 ? "+" : ""}${Math.round(x.r.gap * 100)}%`],
+    ["Gap to fair", (x) => `${Math.round(x.r.gap * 100) > 0 ? "+" : ""}${Math.round(x.r.gap * 100)}%`],
     ["Per year", (x) => fmtKm(x.r.kmPerYear)],
     ["Upkeep, next 12 months", (x) => fmtINR(x.r.maintenance[0])],
   ];

@@ -14,10 +14,18 @@
   --red: #d5001c; /* red flags only */
   --steel: #eeeff2;
 
-  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --f-body: "Barlow", system-ui, sans-serif;
-  --f-serif: "Source Serif 4", Georgia, serif;
-  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Two families: Barlow for text and labels, Barlow Condensed for display. The old serif and mono
+     roles now point at Barlow; their names stay so existing rules keep working. */
+  --f-display: var(--font-display), "Arial Narrow", sans-serif;
+  --f-body: var(--font-body), system-ui, sans-serif;
+  --f-serif: var(--f-body);
+  --f-mono: var(--f-body);
+
+  /* Fluid type scale (utopia.fyi method, 360px → 1440px viewport). */
+  --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem); /* body 16 → 18px */
+  --step-1: clamp(1.15rem, 1.08rem + 0.31vw, 1.375rem); /* lead 18 → 22px */
+  --step-4: clamp(2.5rem, 1.83rem + 2.96vw, 4.5rem); /* section heading 40 → 72px */
+  --step-5: clamp(3.2rem, 2.13rem + 4.74vw, 6.4rem); /* page heading 51 → 102px */
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --curb: repeating-linear-gradient(90deg, var(--ink) 0 22px, #fff 22px 44px);
@@ -33,8 +41,10 @@ body {
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums; /* prices and kilometres line up in columns */
   text-rendering: optimizeLegibility;
 }
+h1, h2, h3 { font-variant-numeric: normal; }
 img { display: block; max-width: 100%; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
