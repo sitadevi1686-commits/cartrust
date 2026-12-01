@@ -100,60 +100,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
                 clearProps: "transform,opacity",
               });
           });
-          scope
-            .querySelectorAll<HTMLElement>(".data-chart")
-            .forEach((chart) => {
-              const timeline = gsap.timeline({
-                scrollTrigger: {
-                  trigger: chart,
-                  start: "top top",
-                  end: () => `+=${innerHeight * (innerWidth < 768 ? 0.5 : 1)}`,
-                  pin: true,
-                  scrub: 0.5,
-                  invalidateOnRefresh: true,
-                },
-              });
-              // Draw geometry without shrinking the numeric labels alongside it.
-              chart
-                .querySelectorAll<SVGElement>(".chart-mark")
-                .forEach((row, index) => {
-                  const at = index * 0.1;
-                  if (row.querySelector("rect"))
-                    timeline.from(
-                      row.querySelectorAll("rect"),
-                      {
-                        scaleX: 0,
-                        transformOrigin: "left center",
-                        duration: 0.5,
-                        ease: "none",
-                      },
-                      at,
-                    );
-                  row
-                    .querySelectorAll<SVGGeometryElement>("line,polyline,path")
-                    .forEach((line) => {
-                      const length = line.getTotalLength();
-                      timeline.fromTo(
-                        line,
-                        { strokeDasharray: length, strokeDashoffset: length },
-                        { strokeDashoffset: 0, duration: 0.5, ease: "none" },
-                        at,
-                      );
-                    });
-                  if (row.querySelector("circle"))
-                    timeline.from(
-                      row.querySelectorAll("circle"),
-                      {
-                        scale: 0,
-                        transformOrigin: "center center",
-                        stagger: 0.08,
-                        duration: 0.3,
-                        ease: "none",
-                      },
-                      at + 0.15,
-                    );
-                });
-            });
           if (context.conditions?.desktop) {
             scope
               .querySelectorAll<HTMLElement>("[data-parallax]")

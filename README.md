@@ -55,8 +55,6 @@ Route overlays are managed by AnimatePresence in the root provider: a red kerb w
   - loader-base.png + loader-1..4.png: start-light page loader
   - lead.mp4, lead-car.png, tire-front/back.png, fig-intro.svg: hero
   - big-arrow.svg, bg-1..9.jpg, fig-1..9.svg: the nine-listing sideways timeline (painted backgrounds behind our own car renders)
-  - engine-v12/v10/v8/v6.png + sound/*.mp3, {tires,floor,fin}-{old,new}.jpg: "Under the bonnet" panels
-  - aerial.png, aerial-bg.jpg, hl-{tire,engine,fin,width}.svg: "What we check" scene
 - public/porsche/*.avif (six porsche.com side shots): photo-only "Porsche Line-up" listings in the garage (no 3D showroom).
 - public/models/p930.glb (1975 911 Turbo, CC BY-NC-SA 4.0), p996.glb (2000 911 Carrera, CC BY-NC-SA 4.0), gt3r.glb (911 GT3 R Rennsport, CC BY-NC 4.0): showroom and garage listings. Non-commercial licences: fine for the hackathon demo, not for a commercial product. The 930 also drives the landing-page "Inspection bay" scan (src/three/InspectionBay.jsx), loaded only when that section is near.
 - Thumbnails: run `npm run dev`, open /thumbs (or /thumbs?only=p930,gt3r) and keep the tab visible until it reports done. Dev-only; /thumbs and /api/save-thumb 404 in production.
@@ -88,7 +86,7 @@ Finds car dealers inside a circle you pick on the map (click a point, type an ar
 
 ## Data and source
 
-src/lib/assess.ts contains the original calculation rules with added types. npm test runs the original five regression tests, including all three planted red listings. src/lib/api.ts is the future getListings() API boundary. Chart values derive from listings and assess(). Assessment uses the current year, while regression fixtures explicitly use 2026.
+src/lib/assess.ts contains the original calculation rules with added types. npm test runs the original five regression tests, including all three planted red listings. src/lib/api.ts is the future getListings() API boundary. Assessment uses the current year, while regression fixtures explicitly use 2026.
 
 The application retains the existing JSX UI components during this migration; route modules, metadata and the assessment/data layer use TypeScript. The original asset-generation page remains source-only at src/views/Thumbs.jsx.
 
@@ -108,7 +106,6 @@ app/
 src/
   components/
     Wordmark.jsx
-    landing/DataStory.jsx
     ui/SmoothScroll.tsx
     ui/ShowroomLoader.jsx
   data/cars.ts

@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import DataStory from "../components/landing/DataStory";
-import { Loader, Hero, NineListings, UnderTheBonnet, WhatWeCheck, Inspection, Finish } from "../components/landing/Espn";
+import { Loader, Hero, NineListings, Inspection, Finish } from "../components/landing/Espn";
 import { Link, useLocation } from "../lib/navigation";
 import { Wordmark } from "../components/Wordmark";
 import { useReveal, useScrollProgress } from "../lib/hooks";
@@ -23,11 +22,8 @@ export default function Landing() {
       <Hero />
       <Lede />
       <NineListings />
-      <UnderTheBonnet />
-      <WhatWeCheck />
       <Inspection />
       <FlagSystem />
-      <DataStory />
       <PitWall />
       <Method />
       <GarageTeaser />
