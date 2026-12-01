@@ -15,3 +15,4 @@ output/
 
 # CarDekho CSVs (Kaggle licence) and derived splits: rebuilt by npm run train
 /data/
+supabase/.temp/
