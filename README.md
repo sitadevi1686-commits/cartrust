@@ -25,7 +25,7 @@ npm start
 
 1. Push this checkout to your Git repository and import it in Vercel.
 2. Select the Next.js framework; the included vercel.json sets the build command.
-3. Set NEXT_PUBLIC_SITE_URL to the canonical HTTPS deployment domain. This controls absolute Open Graph URLs. The fallback is https://cartrust.vercel.app; replace it for your deployment.
+3. Set NEXT_PUBLIC_SITE_URL to the canonical HTTPS deployment domain. This controls absolute Open Graph URLs. The fallback is https://www.cartrust.store; replace it for your deployment.
 4. Deploy. Check /, /garage, /garage?check=gal-2010-del and /showroom/gal-2011-mum.
 5. Check /opengraph-image renders a paper background, headline and gallardo-side.png.
 

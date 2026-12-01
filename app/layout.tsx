@@ -27,7 +27,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://cartrust.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.cartrust.store",
   ),
   title: {
     default: "CarTrust — Know the car before you buy it",
