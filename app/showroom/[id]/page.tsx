@@ -15,7 +15,7 @@ export async function generateMetadata({
       : "Listing not found",
     openGraph: {
       title: listing
-        ? `${listing.year} ${CARS[listing.car as keyof typeof CARS].model} — Reality Check showroom`
+        ? `${listing.year} ${CARS[listing.car as keyof typeof CARS].model} — CarTrust showroom`
         : "Listing not found",
       description:
         "Explore the car and its explainable reality check in the neon studio.",

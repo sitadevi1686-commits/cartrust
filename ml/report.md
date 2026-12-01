@@ -1,4 +1,4 @@
-# Reality Check: model report
+# CarTrust: model report
 
 Generated 2026-11-30 from `synthetic.csv` (synthetic — **dev stand-in, not real data**). Prices are at 2020 market level.
 

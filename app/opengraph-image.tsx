@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 export const runtime = "nodejs";
-export const alt = "Reality Check — Know the car before you buy it";
+export const alt = "CarTrust — Know the car before you buy it";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default async function Image() {
@@ -21,7 +21,7 @@ export default async function Image() {
         padding: 60,
       }}
     >
-      <div style={{ fontSize: 24, color: "#DF4125" }}>REALITY CHECK</div>
+      <div style={{ fontSize: 24, color: "#DF4125" }}>CARTRUST</div>
       <div style={{ fontSize: 68, fontWeight: 900, maxWidth: 1000 }}>
         KNOW THE CAR BEFORE YOU BUY IT.
       </div>

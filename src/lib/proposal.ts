@@ -1,14 +1,14 @@
 // Drafts a short, personal listing proposal for one dealer with DeepSeek (OpenAI-compatible chat API). Server-only.
 export const outreachSender = () => ({
-  name: process.env.SENDER_NAME || "The Reality Check team",
-  org: process.env.SENDER_ORG || "Reality Check",
+  name: process.env.SENDER_NAME || "The CarTrust team",
+  org: process.env.SENDER_ORG || "CarTrust",
   site: process.env.SITE_URL || "",
   offer: process.env.OUTREACH_OFFER || "",
 });
 
-const SYSTEM = `You write short, honest B2B emails for Reality Check, a used-car platform. Every listing on Reality Check shows a fair-price range from a trained price model and plain-language checks for red flags (price far below market, implausible mileage). Buyers trust listings that pass, so honest dealers sell faster.
+const SYSTEM = `You write short, honest B2B emails for CarTrust, a used-car platform. Every listing on CarTrust shows a fair-price range from a trained price model and plain-language checks for red flags (price far below market, implausible mileage). Buyers trust listings that pass, so honest dealers sell faster.
 
-Write one email inviting a car dealer to list their cars on Reality Check.
+Write one email inviting a car dealer to list their cars on CarTrust.
 Rules:
 - Plain text, 90 to 150 words, friendly and direct, Indian business English.
 - Use only the facts given about the dealer. Never invent numbers, customers, prices, awards or results.

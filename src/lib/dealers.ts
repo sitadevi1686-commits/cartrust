@@ -1,6 +1,6 @@
 // Finds car dealers on OpenStreetMap (Nominatim + Overpass, free and keyless) and looks for a published
 // contact email on each dealer's own website. Server-only: it fetches third-party URLs.
-const UA = "RealityCheckAdmin/1.0 (dealer directory)"; // generic client name: no personal contact details in requests
+const UA = "CarTrustAdmin/1.0 (dealer directory)"; // generic client name: no personal contact details in requests
 
 export type FoundDealer = {
   osm_id: string;

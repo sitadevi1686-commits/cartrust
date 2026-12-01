@@ -89,7 +89,7 @@ mkdirSync(new URL("public/sample/", root), { recursive: true });
 writeFileSync(new URL("public/sample/listings-sample.csv", root), toCsv(sample));
 
 const pct = (v) => `${(v * 100).toFixed(1)}%`;
-writeFileSync(new URL("ml/report.md", root), `# Reality Check: model report
+writeFileSync(new URL("ml/report.md", root), `# CarTrust: model report
 
 Generated ${new Date().toISOString().slice(0, 10)} from \`${metrics.file}\` (${metrics.source}${metrics.source === "synthetic" ? " — **dev stand-in, not real data**" : ""}). Prices are at ${Y} market level.
 

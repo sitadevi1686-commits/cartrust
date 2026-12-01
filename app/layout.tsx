@@ -27,16 +27,16 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://reality-check.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://cartrust.vercel.app",
   ),
   title: {
-    default: "Reality Check — Know the car before you buy it",
-    template: "%s | Reality Check",
+    default: "CarTrust — Know the car before you buy it",
+    template: "%s | CarTrust",
   },
   description:
     "Explainable used-car checks, fair-price ranges and five-year maintenance previews.",
   openGraph: {
-    title: "Reality Check — Know the car before you buy it",
+    title: "CarTrust — Know the car before you buy it",
     description: "Nine listings. Three planted fakes. Know what to check.",
     images: ["/opengraph-image"],
   },

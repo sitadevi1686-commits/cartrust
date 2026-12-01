@@ -156,7 +156,7 @@ function ListingCard({ x, onCheck, compared, compareFull, onCompare }) {
         </p>
         <button className="link" onClick={onCheck}>Full reality check and running costs</button>
         <div className="card__ctas">
-          <button className="gbtn gbtn--dark" onClick={onCheck}>Reality Check</button>
+          <button className="gbtn gbtn--dark" onClick={onCheck}>Check this car</button>
           {x.car_.photoOnly
             ? <button className="gbtn gbtn--grey" disabled title="Photo listing: no 3D model">Photos only</button>
             : <button className="gbtn gbtn--grey" onClick={() => navigate(`/showroom/${x.id}`)}>View in Showroom</button>}

@@ -18,7 +18,7 @@ export default function Login() {
   return (
     <main className="adm-login">
       <form onSubmit={submit} className="adm-card">
-        <p className="adm-kicker">Reality Check</p>
+        <p className="adm-kicker">CarTrust</p>
         <h1>Admin sign-in</h1>
         <label>
           <span>Password</span>

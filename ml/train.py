@@ -1,4 +1,4 @@
-"""Train the Reality Check price model and export it for the TypeScript runtime.
+"""Train the CarTrust price model and export it for the TypeScript runtime.
 
     python ml/train.py                      # uses the CarDekho CSV in data/raw/
     python ml/train.py path.csv --synthetic # dev only: marks the model card as synthetic

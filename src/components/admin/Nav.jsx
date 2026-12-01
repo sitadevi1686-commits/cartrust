@@ -21,7 +21,7 @@ export default function Nav() {
   };
   return (
     <nav className="adm-nav" aria-label="Admin">
-      <Link href="/" className="adm-nav__brand">Reality Check <small>Admin</small></Link>
+      <Link href="/" className="adm-nav__brand">CarTrust <small>Admin</small></Link>
       <ul>
         {LINKS.map(([href, label]) => (
           <li key={href}>

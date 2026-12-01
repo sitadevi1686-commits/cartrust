@@ -13,7 +13,7 @@ export type AssessmentCar = {
   maintenanceBase: number;
   newPrice: number;
 };
-// Rule layer of the Reality Check. The price model (backend) supplies `fair_price`; everything
+// Rule layer of the CarTrust check. The price model (backend) supplies `fair_price`; everything
 // below is deterministic so every flag can be explained in plain language.
 
 export const PRICE_BAND = 0.07; // ± band drawn around the fair price (≈ target hold-out MAPE)

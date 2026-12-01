@@ -1,4 +1,4 @@
--- Reality Check admin data. Run once in Supabase → SQL Editor (or `supabase db push`).
+-- CarTrust admin data. Run once in Supabase → SQL Editor (or `supabase db push`).
 -- RLS is on with no policies: only the server (service-role key) can read or write.
 
 create table if not exists public.batches (

@@ -9,7 +9,7 @@ export default async function Unsubscribe({ searchParams }: { searchParams: Prom
     <div className="adm">
       <main className="adm-login">
         <section className="adm-card">
-          <p className="adm-kicker">Reality Check</p>
+          <p className="adm-kicker">CarTrust</p>
           {done ? (
             <>
               <h1>You&apos;re unsubscribed.</h1>

@@ -1,5 +1,5 @@
 "use client";
-// Scenes rebuilt from the ESPN "History of F1 design" feature, retold for Reality Check.
+// Scenes rebuilt from the ESPN "History of F1 design" feature, retold for CarTrust.
 // Assets in /public/espn come from the saved ESPN page: judges-only demo build, credited in the footer.
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
@@ -89,7 +89,7 @@ export function Hero() {
           decides whether it is a good buy, its real history, its condition, what it will cost next year, is left
           for the buyer to guess.
         </p>
-        <p><b>Reality Check prices every listing against a fair range, raises a flag on the ones that don’t add up, and explains each one in plain language.</b></p>
+        <p><b>CarTrust prices every listing against a fair range, raises a flag on the ones that don’t add up, and explains each one in plain language.</b></p>
         <div className="es-hero__ctas">
           <Link to="/garage" className="btn btn--red">Enter the garage</Link>
           <a href="#pit-wall" className="btn btn--ghost">Check a car now</a>
@@ -327,7 +327,7 @@ export function Inspection() {
       <div className="es-bay__copy">
         <span className="es-tag">Inspection bay</span>
         <h2 id="bay-title" className="es-serif">1975 Porsche<br />911 Turbo</h2>
-        <p>The blueprint is what the listing claims. The paint is what Reality Check has verified. Scroll to run the scan.</p>
+        <p>The blueprint is what the listing claims. The paint is what CarTrust has verified. Scroll to run the scan.</p>
         <ol className="es-bay__steps">
           {STEPS.map((t, i) => <li key={t} className={i < step ? "is-on" : ""}><b>{String(i + 1).padStart(2, "0")}</b>{t}</li>)}
         </ol>
