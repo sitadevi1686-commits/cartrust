@@ -33,7 +33,7 @@ export async function sendProposal(to: string, subject: string, body: string, de
   const s = outreachSender();
   const unsub = unsubscribeUrl(token);
   await transport.sendMail({
-    from: { name: `${s.name} · ${s.org}`, address: process.env.SMTP_USER! },
+    from: { name: `${s.name} · ${s.org}`, address: process.env.SMTP_FROM || process.env.SMTP_USER! }, // Resend's SMTP user is "resend", not an address
     to,
     subject,
     text: `${body}\n${composeFooter(dealerName, token)}`,
