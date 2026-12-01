@@ -106,35 +106,6 @@ a:not(.btn, .gbtn, .wordmark, .teaser__car):hover {
 .mobile-cars {
   display: none;
 }
-.data-chart {
-  min-height: 100vh;
-  padding: 90px 6vw 35px;
-  background: var(--paper-2);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.data-chart:nth-child(2) {
-  background: var(--paper);
-}
-.data-chart h2 {
-  font: 900 clamp(2.5rem, 5vw, 5rem)/0.95 var(--f-display);
-  text-transform: uppercase;
-  margin: 0 0 20px;
-}
-.data-chart svg {
-  width: 100%;
-  max-height: 65vh;
-  overflow: visible;
-}
-.data-chart text {
-  font-family: var(--f-mono);
-  font-size: 12px;
-}
-.chart-legend {
-  font-family: var(--f-mono);
-  font-size: 0.8rem;
-}
 .flags::before,
 .flags::after {
   background-image: url("/img/rumble-red.svg");
@@ -176,12 +147,6 @@ a:not(.btn, .gbtn, .wordmark, .teaser__car):hover {
   }
   .mobile-cars figcaption {
     margin-top: 14px;
-  }
-  .data-chart {
-    padding: 80px 16px 30px;
-  }
-  .data-chart text {
-    font-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

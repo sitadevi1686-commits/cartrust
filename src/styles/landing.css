@@ -267,5 +267,5 @@
 .lp-foot__credits { font-size: 0.8rem !important; }
 
 /* Porsche-style headings and inset dark panels (kept here: this file loads last on the landing page) */
-.flags__head h2, .pit__head h2, .method__head h2, .teaser__head h2, .data-chart h2 { font-family: var(--f-body); font-weight: 400; text-transform: none; letter-spacing: -0.025em; line-height: 1; }
+.flags__head h2, .pit__head h2, .method__head h2, .teaser__head h2 { font-family: var(--f-body); font-weight: 400; text-transform: none; letter-spacing: -0.025em; line-height: 1; }
 .flags, .teaser { border-radius: 24px; margin: 0 clamp(0.5rem, 1.5vw, 1.5rem); }
